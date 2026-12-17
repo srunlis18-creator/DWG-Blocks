@@ -1,0 +1,3747 @@
+{
+ "source": "INPUT\\Kniteracy Asia Company Limited 08 08 2026.dwg",
+ "status": "SOURCE",
+ "dxfversion": "AC1032",
+ "header": {
+  "$INSUNITS": 4,
+  "$MEASUREMENT": 0,
+  "$LTSCALE": 0.001,
+  "$PSLTSCALE": 1,
+  "$DIMSCALE": 600.0,
+  "$DIMSTYLE": "1-300_Arrow",
+  "$TEXTSTYLE": "Standard"
+ },
+ "layer_table_size": 83,
+ "block_table_size": 738,
+ "text_styles": [
+  [
+   "Standard",
+   "arial.ttf",
+   1.0
+  ],
+  [
+   "Annotative",
+   "arial.ttf",
+   1.0
+  ],
+  [
+   "BMB-TEXT",
+   "vn_vni.shx",
+   0.75
+  ],
+  [
+   "Ignore",
+   "romans.shx",
+   0.75
+  ],
+  [
+   "DIM",
+   "",
+   1.0
+  ],
+  [
+   "TA1",
+   "",
+   1.0
+  ],
+  [
+   "Cota 1 en 50",
+   "arialbd.ttf",
+   1.0
+  ],
+  [
+   "arial",
+   "arial.ttf",
+   1.0
+  ],
+  [
+   "DRRP",
+   "GOTHIC.TTF",
+   1.0
+  ],
+  [
+   "Romans",
+   "Romans.shx",
+   1.0
+  ],
+  [
+   "COTAS",
+   "romand.shx",
+   0.9
+  ],
+  [
+   "01COTAS",
+   "romans.shx",
+   1.0
+  ],
+  [
+   "TITULO",
+   "ariblk.ttf",
+   1.0
+  ],
+  [
+   "vn_vni.shx",
+   "vn_vni.shx",
+   0.75
+  ],
+  [
+   "Century Gothic",
+   "GOTHIC.TTF",
+   1.0
+  ],
+  [
+   "MtXpl_Limon_S1",
+   "LMNS1.TTF",
+   1.0
+  ],
+  [
+   "APLUS",
+   "arial.ttf",
+   0.6
+  ],
+  [
+   "T1",
+   "GOTHIC.TTF",
+   1.0
+  ],
+  [
+   "{18b73a54-fa43-428c-adcb-c1c7bbdf2c84}",
+   "Simplex.shx",
+   1.0
+  ],
+  [
+   "_TCH_DIM",
+   "SIMPLEX",
+   1.0
+  ],
+  [
+   "_TCH_DIM_T3",
+   "SIMPLEX",
+   0.706
+  ],
+  [
+   "MA-Arial Narrow",
+   "ARIALN.TTF",
+   1.0
+  ],
+  [
+   "1",
+   "romans.shx",
+   1.0
+  ],
+  [
+   "_TCH_WINDOW",
+   "SIMPLEX",
+   1.0
+  ],
+  [
+   "ROMANT",
+   "romant.shx",
+   1.0
+  ],
+  [
+   "SMALL",
+   "romant.shx",
+   1.0
+  ],
+  [
+   "style1",
+   "times.ttf",
+   0.8
+  ],
+  [
+   "Arial$001",
+   "arial.ttf",
+   1.0
+  ],
+  [
+   "Arial$101",
+   "arialbd.ttf",
+   1.0
+  ],
+  [
+   "S-TEXT25",
+   "VN_VNI.shx",
+   0.9
+  ],
+  [
+   "SLDTEXTSTYLE0",
+   "TXT",
+   0.75
+  ],
+  [
+   "style new",
+   "arial.ttf",
+   1.0
+  ],
+  [
+   "PDF Calibri",
+   "calibri.ttf",
+   1.0
+  ],
+  [
+   "MtXpl_Limon_S1_L",
+   "LIMONS1L.TTF",
+   1.0
+  ],
+  [
+   "MtXpl_Times_New_Roma",
+   "times.ttf",
+   1.0
+  ],
+  [
+   "PDF Arial",
+   "arial.ttf",
+   1.0
+  ]
+ ],
+ "sheet_setup": [
+  {
+   "layout": "1",
+   "paper": "ISO_full_bleed_A3_(420.00_x_297.00_MM)",
+   "plotter": "DWG To PDF.pc3",
+   "plot_style": null,
+   "paper_space_blocks": [
+    "LE",
+    "SHEET"
+   ],
+   "texts": [
+    "\\pxqc;{\\fLimon R1 L|b0|i0|c0|p2;\\C7;bøg;bgðajTItaMg\\Pnig\\Pbøg;rYm}",
+    "{\\fTimes New Roman|b0|i0|c0|p18;\\C7;1/650}",
+    "{\\fTimes New Roman|b0|i0|c0|p18;\\C7;01}"
+   ]
+  },
+  {
+   "layout": "2",
+   "paper": "ISO_full_bleed_A3_(420.00_x_297.00_MM)",
+   "plotter": "DWG To PDF.pc3",
+   "plot_style": null,
+   "paper_space_blocks": [
+    "SHEET"
+   ],
+   "texts": [
+    "{\\fTimes New Roman|b0|i0|c0|p18;\\C7;1/300}",
+    "{\\fTimes New Roman|b0|i0|c0|p18;\\C7;02}",
+    "\\pxqc;{\\fLimon R1 L|b0|i0|c0|p2;\\C7;bøg;ExSRcvak;plitkmµ \\fTimes New Roman|b0|i0"
+   ]
+  },
+  {
+   "layout": "3",
+   "paper": "ISO_full_bleed_A3_(420.00_x_297.00_MM)",
+   "plotter": "DWG To PDF.pc3",
+   "plot_style": null,
+   "paper_space_blocks": [
+    "SHEET"
+   ],
+   "texts": [
+    "{\\fTimes New Roman|b0|i0|c0|p18;\\C7;1/300}",
+    "{\\fTimes New Roman|b0|i0|c0|p18;\\C7;03}",
+    "\\pxqc;{\\fLimon R1 L|b0|i0|c0|p2;\\C7;bøg;ExSRcvak;plitkmµ \\fTimes New Roman|b0|i0"
+   ]
+  },
+  {
+   "layout": "4",
+   "paper": "ISO_full_bleed_A3_(420.00_x_297.00_MM)",
+   "plotter": "DWG To PDF.pc3",
+   "plot_style": null,
+   "paper_space_blocks": [
+    "SHEET"
+   ],
+   "texts": [
+    "{\\fTimes New Roman|b0|i0|c0|p18;\\C7;1/200}",
+    "{\\fTimes New Roman|b0|i0|c0|p18;\\C7;04}",
+    "\\pxqc;{\\fLimon R1 L|b0|i0|c0|p2;\\C7;bøg;ExSRcvak;plitkmµGagceRmaHTwk }"
+   ]
+  }
+ ],
+ "viewports": [
+  {
+   "window": {
+    "layout": "1",
+    "scale": 650.0,
+    "cx": -319414.46052631876,
+    "cy": 17027.612577272695,
+    "width": 252200.0206101094,
+    "height": 154700.0126422836,
+    "paper_cx": 241.3069159587692,
+    "paper_cy": 174.1900533050393,
+    "paper_w": 388.0,
+    "paper_h": 238.0
+   },
+   "entity_types": {
+    "LWPOLYLINE": 275,
+    "MTEXT": 40,
+    "CIRCLE": 21,
+    "LINE": 15,
+    "INSERT": 10,
+    "ARC": 9,
+    "HATCH": 6,
+    "SOLID": 1
+   },
+   "layers": [
+    {
+     "layer": "0",
+     "entities": 362,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 0,
+     "plot": true
+    },
+    {
+     "layer": "EVAC 1",
+     "entities": 11,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": -3,
+     "plot": true
+    },
+    {
+     "layer": "02-Wall",
+     "entities": 3,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 13,
+     "plot": true
+    },
+    {
+     "layer": "01-Wall",
+     "entities": 1,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 5,
+     "plot": true
+    }
+   ],
+   "hatches": [
+    {
+     "layer": "0",
+     "pattern": "PLASTI",
+     "scale": 6000.0,
+     "angle": 90.0,
+     "color": 175,
+     "count": 4
+    },
+    {
+     "layer": "02-Wall",
+     "pattern": "SOLID",
+     "scale": 1,
+     "angle": 0,
+     "color": 1,
+     "count": 1
+    },
+    {
+     "layer": "0",
+     "pattern": "ANSI31",
+     "scale": 0.974,
+     "angle": 90.0,
+     "color": 0,
+     "count": 1
+    }
+   ],
+   "blocks": [
+    {
+     "block": "uuk",
+     "count": 5,
+     "layers": {
+      "0": 5
+     },
+     "mirrored": 5,
+     "common_scale_rot": [
+      [
+       0.473,
+       6.5,
+       5
+      ]
+     ],
+     "defined": true,
+     "width": 4330.2,
+     "height": 4378.6,
+     "geom_centre": [
+      140982.3,
+      561045.0
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "hom",
+     "count": 2,
+     "layers": {
+      "0": 2
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       6153.873,
+       0,
+       2
+      ]
+     ],
+     "defined": true,
+     "width": 0.6,
+     "height": 0.6,
+     "geom_centre": [
+      582.8,
+      197.4
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "3",
+      "P"
+     ]
+    },
+    {
+     "block": "hjjk",
+     "count": 2,
+     "layers": {
+      "02-Wall": 2
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       0.686,
+       90.0,
+       2
+      ]
+     ],
+     "defined": true,
+     "width": 2221.1,
+     "height": 3280.5,
+     "geom_centre": [
+      -30777.9,
+      82260.6
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "CEN"
+     ]
+    },
+    {
+     "block": "water heater 150L top_dwgmodels.com",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 1,
+     "common_scale_rot": [
+      [
+       2387.011,
+       90.0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 0.4,
+     "height": 0.5,
+     "geom_centre": [
+      0.0,
+      -0.0
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    }
+   ],
+   "text": {
+    "inline_fonts": {
+     "Times New Roman": 31,
+     "Limon S1 L": 8,
+     "Limon R1 L": 2,
+     "Limon S1": 1
+    },
+    "heights": [
+     [
+      "0",
+      1300,
+      28
+     ],
+     [
+      "EVAC 1",
+      1400,
+      9
+     ],
+     [
+      "0",
+      1000,
+      1
+     ],
+     [
+      "EVAC 1",
+      1700,
+      1
+     ],
+     [
+      "EVAC 1",
+      2000,
+      1
+     ]
+    ],
+    "styles": {
+     "Standard": 40
+    }
+   },
+   "dimensions": []
+  },
+  {
+   "window": {
+    "layout": "1",
+    "scale": 600.0,
+    "cx": -147148.89350985223,
+    "cy": 144456.32945792284,
+    "width": 82005.35134467688,
+    "height": 38204.73369587311,
+    "paper_cx": 393.6243737090785,
+    "paper_cy": 87.02732448259343,
+    "paper_w": 136.6755559431161,
+    "paper_h": 63.67454235510821
+   },
+   "entity_types": {
+    "MTEXT": 42,
+    "CIRCLE": 13,
+    "INSERT": 1
+   },
+   "layers": [
+    {
+     "layer": "0",
+     "entities": 42,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 0,
+     "plot": true
+    },
+    {
+     "layer": "EVAC 1",
+     "entities": 14,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": -3,
+     "plot": true
+    }
+   ],
+   "hatches": [],
+   "blocks": [
+    {
+     "block": "hom",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       7069.967,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 0.6,
+     "height": 0.6,
+     "geom_centre": [
+      582.8,
+      197.4
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "3",
+      "P"
+     ]
+    }
+   ],
+   "text": {
+    "inline_fonts": {
+     "Times New Roman": 27,
+     "Limon S1 L": 14,
+     "Limon R1 L": 1
+    },
+    "heights": [
+     [
+      "0",
+      1200,
+      27
+     ],
+     [
+      "EVAC 1",
+      1300,
+      14
+     ],
+     [
+      "0",
+      1600,
+      1
+     ]
+    ],
+    "styles": {
+     "Standard": 42
+    }
+   },
+   "dimensions": []
+  },
+  {
+   "window": {
+    "layout": "2",
+    "scale": 300.0,
+    "cx": 42063.058581377845,
+    "cy": 13170.206035058945,
+    "width": 116400.02764221038,
+    "height": 69833.45556522883,
+    "paper_cx": 240.7902055451984,
+    "paper_cy": 171.0345339170189,
+    "paper_w": 388.0,
+    "paper_h": 232.7781299382023
+   },
+   "entity_types": {
+    "LINE": 21205,
+    "LWPOLYLINE": 2179,
+    "INSERT": 869,
+    "ARC": 571,
+    "CIRCLE": 457,
+    "HATCH": 191,
+    "MTEXT": 115,
+    "DIMENSION": 30,
+    "TEXT": 25,
+    "POLYLINE": 18,
+    "SOLID": 12,
+    "ELLIPSE": 2
+   },
+   "layers": [
+    {
+     "layer": "0",
+     "entities": 25346,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 0,
+     "plot": true
+    },
+    {
+     "layer": "02-Wall",
+     "entities": 189,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 13,
+     "plot": true
+    },
+    {
+     "layer": "00",
+     "entities": 68,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 5,
+     "plot": true
+    },
+    {
+     "layer": "EVAC 1",
+     "entities": 63,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": -3,
+     "plot": true
+    },
+    {
+     "layer": "PLUMA01",
+     "entities": 4,
+     "color": 1,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 13,
+     "plot": true
+    },
+    {
+     "layer": "PISOS",
+     "entities": 4,
+     "color": 121,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 0,
+     "plot": true
+    }
+   ],
+   "hatches": [
+    {
+     "layer": "0",
+     "pattern": "ANSI31",
+     "scale": 1000.0,
+     "angle": 90.0,
+     "color": 0,
+     "count": 63
+    },
+    {
+     "layer": "0",
+     "pattern": "ANSI31",
+     "scale": 1000.0,
+     "angle": 180.0,
+     "color": 0,
+     "count": 49
+    },
+    {
+     "layer": "00",
+     "pattern": "ANSI31",
+     "scale": 700.0,
+     "angle": 0.0,
+     "color": 0,
+     "count": 36
+    },
+    {
+     "layer": "00",
+     "pattern": "ANSI31",
+     "scale": 700.0,
+     "angle": 90.0,
+     "color": 0,
+     "count": 32
+    },
+    {
+     "layer": "0",
+     "pattern": "CORK",
+     "scale": 1000.0,
+     "angle": 0.0,
+     "color": 0,
+     "count": 5
+    },
+    {
+     "layer": "PLUMA01",
+     "pattern": "SOLID",
+     "scale": 1,
+     "angle": 0,
+     "color": 85,
+     "count": 4
+    },
+    {
+     "layer": "0",
+     "pattern": "ANSI31",
+     "scale": 1000.0,
+     "angle": 98.6,
+     "color": 0,
+     "count": 1
+    },
+    {
+     "layer": "0",
+     "pattern": "ANSI31",
+     "scale": 1.0,
+     "angle": 0.0,
+     "color": 0,
+     "count": 1
+    }
+   ],
+   "blocks": [
+    {
+     "block": "Human",
+     "count": 338,
+     "layers": {
+      "0": 338
+     },
+     "mirrored": 215,
+     "common_scale_rot": [
+      [
+       1.0,
+       90.0,
+       170
+      ],
+      [
+       1,
+       270.0,
+       150
+      ],
+      [
+       1.0,
+       180.0,
+       9
+      ],
+      [
+       1,
+       0,
+       9
+      ]
+     ],
+     "defined": true,
+     "width": 622.5,
+     "height": 601.7,
+     "geom_centre": [
+      3139951.7,
+      -1513784.3
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "steel",
+     "count": 119,
+     "layers": {
+      "0": 119
+     },
+     "mirrored": 119,
+     "common_scale_rot": [
+      [
+       1.0,
+       0,
+       104
+      ],
+      [
+       1.0,
+       270.0,
+       15
+      ]
+     ],
+     "defined": true,
+     "width": 300.0,
+     "height": 300.0,
+     "geom_centre": [
+      3088402.0,
+      -1500520.0
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "*U674",
+     "count": 106,
+     "layers": {
+      "0": 106
+     },
+     "mirrored": 55,
+     "common_scale_rot": [
+      [
+       0.948,
+       0,
+       42
+      ],
+      [
+       0.948,
+       90.0,
+       27
+      ],
+      [
+       0.948,
+       180.0,
+       26
+      ],
+      [
+       0.948,
+       270.0,
+       7
+      ]
+     ],
+     "defined": true,
+     "width": 680.6,
+     "height": 1312.2,
+     "geom_centre": [
+      -21.9,
+      -47.9
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": true,
+     "layers_inside": [
+      "PISOS",
+      "PLUMA01"
+     ]
+    },
+    {
+     "block": "Sewing4",
+     "count": 70,
+     "layers": {
+      "0": 70
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       1,
+       270.0,
+       70
+      ]
+     ],
+     "defined": true,
+     "width": 1011.5,
+     "height": 1050.0,
+     "geom_centre": [
+      505.7,
+      0.0
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "A$C7F556C88",
+     "count": 53,
+     "layers": {
+      "0": 53
+     },
+     "mirrored": 27,
+     "common_scale_rot": [
+      [
+       0.961,
+       180.0,
+       12
+      ],
+      [
+       1.176,
+       0,
+       7
+      ],
+      [
+       0.961,
+       90.0,
+       7
+      ],
+      [
+       1.176,
+       180.0,
+       6
+      ]
+     ],
+     "defined": true,
+     "width": 850.0,
+     "height": 800.0,
+     "geom_centre": [
+      425.0,
+      400.0
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "uikji",
+     "count": 41,
+     "layers": {
+      "0": 41
+     },
+     "mirrored": 10,
+     "common_scale_rot": [
+      [
+       1,
+       180.0,
+       23
+      ],
+      [
+       1,
+       90.0,
+       13
+      ],
+      [
+       1,
+       270.0,
+       4
+      ],
+      [
+       0.952,
+       90.0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 620.1,
+     "height": 639.4,
+     "geom_centre": [
+      25011.8,
+      -74737.3
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "A$C41437C33",
+     "count": 39,
+     "layers": {
+      "0": 39
+     },
+     "mirrored": 27,
+     "common_scale_rot": [
+      [
+       35.451,
+       90.0,
+       25
+      ],
+      [
+       35.451,
+       0,
+       14
+      ]
+     ],
+     "defined": true,
+     "width": 18.9,
+     "height": 33.0,
+     "geom_centre": [
+      -7.4,
+      16.5
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "DIM"
+     ]
+    },
+    {
+     "block": "inodoro",
+     "count": 19,
+     "layers": {
+      "0": 19
+     },
+     "mirrored": 16,
+     "common_scale_rot": [
+      [
+       974.771,
+       270.0,
+       14
+      ],
+      [
+       974.771,
+       90.0,
+       2
+      ],
+      [
+       974.771,
+       360.0,
+       2
+      ],
+      [
+       974.771,
+       0.0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 0.8,
+     "height": 0.5,
+     "geom_centre": [
+      -0.4,
+      0.0
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "A$C7AF54601",
+     "count": 18,
+     "layers": {
+      "0": 18
+     },
+     "mirrored": 3,
+     "common_scale_rot": [
+      [
+       1.0,
+       0,
+       16
+      ],
+      [
+       1,
+       90.0,
+       2
+      ]
+     ],
+     "defined": true,
+     "width": 700.0,
+     "height": 720.0,
+     "geom_centre": [
+      350.0,
+      360.0
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "*U385",
+     "count": 16,
+     "layers": {
+      "0": 16
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       1674.401,
+       270.0,
+       12
+      ],
+      [
+       1786.422,
+       270.0,
+       3
+      ],
+      [
+       1674.401,
+       180.0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 0.4,
+     "height": 0.4,
+     "geom_centre": [
+      -0.1,
+      0.0
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": true,
+     "layers_inside": [
+      "COLOR 30"
+     ]
+    },
+    {
+     "block": "A$C30A24CF6",
+     "count": 13,
+     "layers": {
+      "EVAC 1": 13
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       759.992,
+       0,
+       13
+      ]
+     ],
+     "defined": true,
+     "width": 1.3,
+     "height": 1.1,
+     "geom_centre": [
+      0.0,
+      -0.5
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "EVAC 5"
+     ]
+    },
+    {
+     "block": "yiu8i",
+     "count": 11,
+     "layers": {
+      "0": 11
+     },
+     "mirrored": 8,
+     "common_scale_rot": [
+      [
+       1.075,
+       270.0,
+       6
+      ],
+      [
+       1.075,
+       90.0,
+       3
+      ],
+      [
+       1.075,
+       180.0,
+       2
+      ]
+     ],
+     "defined": true,
+     "width": 403.2,
+     "height": 493.7,
+     "geom_centre": [
+      -449029.8,
+      153103.3
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "sign 13",
+     "count": 9,
+     "layers": {
+      "0": 9
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       4.228,
+       90.0,
+       7
+      ],
+      [
+       4.575,
+       90.0,
+       2
+      ]
+     ],
+     "defined": true,
+     "width": 182.4,
+     "height": 182.4,
+     "geom_centre": [
+      0.0,
+      91.2
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "Alarm",
+     "count": 4,
+     "layers": {
+      "0": 4
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       0.535,
+       0,
+       4
+      ]
+     ],
+     "defined": true,
+     "width": 674.2,
+     "height": 1474.3,
+     "geom_centre": [
+      1.6,
+      283.2
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "kkuk",
+     "count": 4,
+     "layers": {
+      "0": 4
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       0.38,
+       0,
+       4
+      ]
+     ],
+     "defined": true,
+     "width": 2459.6,
+     "height": 2608.6,
+     "geom_centre": [
+      183908.5,
+      15257.5
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "SPRINKLER"
+     ]
+    },
+    {
+     "block": "Exit",
+     "count": 3,
+     "layers": {
+      "0": 3
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       1.914,
+       90.0,
+       2
+      ],
+      [
+       1.914,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 1710.2,
+     "height": 539.1,
+     "geom_centre": [
+      124.4,
+      -39.8
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "Sofaq",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       1,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 2587.7,
+     "height": 3264.7,
+     "geom_centre": [
+      2113.7,
+      30384.3
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "*U386",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 1,
+     "common_scale_rot": [
+      [
+       0.948,
+       90.0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 1312.2,
+     "height": 680.6,
+     "geom_centre": [
+      -47.9,
+      21.9
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": true,
+     "layers_inside": [
+      "PISOS",
+      "PLUMA01"
+     ]
+    },
+    {
+     "block": "aWW",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       1,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 22528.9,
+     "height": 5813.6,
+     "geom_centre": [
+      11007.8,
+      -2678.4
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "Awww",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       1,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 91641.9,
+     "height": 89728.4,
+     "geom_centre": [
+      48159.2,
+      39680.0
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "AIR COMPRESSOR TOP",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 1,
+     "common_scale_rot": [
+      [
+       1.113,
+       180.0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 1321.6,
+     "height": 449.3,
+     "geom_centre": [
+      660.8,
+      224.6
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "hom",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       2153.856,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 0.6,
+     "height": 0.6,
+     "geom_centre": [
+      582.8,
+      197.4
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "3",
+      "P"
+     ]
+    }
+   ],
+   "text": {
+    "inline_fonts": {
+     "Times New Roman": 65,
+     "Limon S1 L": 50
+    },
+    "heights": [
+     [
+      "EVAC 1",
+      500,
+      43
+     ],
+     [
+      "0",
+      500,
+      37
+     ],
+     [
+      "0",
+      36,
+      25
+     ],
+     [
+      "0",
+      480,
+      12
+     ],
+     [
+      "0",
+      600,
+      10
+     ],
+     [
+      "0",
+      400,
+      6
+     ],
+     [
+      "EVAC 1",
+      600,
+      6
+     ],
+     [
+      "EVAC 1",
+      550,
+      1
+     ]
+    ],
+    "styles": {
+     "Standard": 140
+    }
+   },
+   "dimensions": [
+    {
+     "dimstyle": "1-300",
+     "count": 30,
+     "dimscale": 600.0,
+     "dimtxt": 1.0,
+     "dimasz": 0.7,
+     "dimblk": "_Oblique",
+     "dimexe": 0.38,
+     "dimexo": 3.0,
+     "dimgap": 0.3,
+     "dimtad": 1,
+     "dimdec": 0,
+     "dimtxsty": "Standard"
+    }
+   ]
+  },
+  {
+   "window": {
+    "layout": "2",
+    "scale": 260.0,
+    "cx": 186938.46097712172,
+    "cy": 14740.266207553912,
+    "width": 111624.22370443246,
+    "height": 7334.077383208835,
+    "paper_cx": 244.08352258843,
+    "paper_cy": 68.74943687104826,
+    "paper_w": 429.3231140909606,
+    "paper_h": 28.20793584626085
+   },
+   "entity_types": {
+    "MTEXT": 44,
+    "INSERT": 8,
+    "CIRCLE": 8,
+    "HATCH": 1
+   },
+   "layers": [
+    {
+     "layer": "0",
+     "entities": 35,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 0,
+     "plot": true
+    },
+    {
+     "layer": "EVAC 1",
+     "entities": 26,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": -3,
+     "plot": true
+    }
+   ],
+   "hatches": [
+    {
+     "layer": "0",
+     "pattern": "SOLID",
+     "scale": 1,
+     "angle": 0,
+     "color": 85,
+     "count": 1
+    }
+   ],
+   "blocks": [
+    {
+     "block": "A$C30A24CF6",
+     "count": 1,
+     "layers": {
+      "EVAC 1": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       1059.134,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 1.3,
+     "height": 1.1,
+     "geom_centre": [
+      0.0,
+      -0.5
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "EVAC 5"
+     ]
+    },
+    {
+     "block": "sign 13",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       6.67,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 182.4,
+     "height": 182.4,
+     "geom_centre": [
+      0.0,
+      91.2
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "Alarm",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       1.199,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 674.2,
+     "height": 1474.3,
+     "geom_centre": [
+      1.6,
+      283.2
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "*U448",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       3466.805,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 0.4,
+     "height": 0.4,
+     "geom_centre": [
+      0.0,
+      0.1
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": true,
+     "layers_inside": [
+      "COLOR 30"
+     ]
+    },
+    {
+     "block": "A$C41437C33",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       55.39,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 18.9,
+     "height": 33.0,
+     "geom_centre": [
+      -7.4,
+      16.5
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "DIM"
+     ]
+    },
+    {
+     "block": "hom",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       3253.381,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 0.6,
+     "height": 0.6,
+     "geom_centre": [
+      582.8,
+      197.4
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "3",
+      "P"
+     ]
+    },
+    {
+     "block": "Smoke",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       2.416,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 653.5,
+     "height": 653.5,
+     "geom_centre": [
+      67521.5,
+      101522.5
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "Edges"
+     ]
+    },
+    {
+     "block": "kkuk",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       0.675,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 2459.6,
+     "height": 2608.6,
+     "geom_centre": [
+      183908.5,
+      15257.5
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "SPRINKLER"
+     ]
+    }
+   ],
+   "text": {
+    "inline_fonts": {
+     "Times New Roman": 25,
+     "Limon S1 L": 17,
+     "Limon R1 L": 2
+    },
+    "heights": [
+     [
+      "EVAC 1",
+      500,
+      25
+     ],
+     [
+      "0",
+      600,
+      17
+     ],
+     [
+      "0",
+      700,
+      2
+     ]
+    ],
+    "styles": {
+     "Standard": 44
+    }
+   },
+   "dimensions": []
+  },
+  {
+   "window": {
+    "layout": "2",
+    "scale": 260.0,
+    "cx": 171863.47362518264,
+    "cy": 23209.14987515798,
+    "width": 14743.912438747448,
+    "height": 28746.99326295362,
+    "paper_cx": 788.698808711172,
+    "paper_cy": 109.9281383760787,
+    "paper_w": 56.70734535423054,
+    "paper_h": 110.5653388563218
+   },
+   "entity_types": {
+    "MTEXT": 10,
+    "CIRCLE": 2
+   },
+   "layers": [
+    {
+     "layer": "0",
+     "entities": 6,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 0,
+     "plot": true
+    },
+    {
+     "layer": "EVAC 1",
+     "entities": 6,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": -3,
+     "plot": true
+    }
+   ],
+   "hatches": [],
+   "blocks": [],
+   "text": {
+    "inline_fonts": {
+     "Times New Roman": 6,
+     "Limon S1 L": 4
+    },
+    "heights": [
+     [
+      "EVAC 1",
+      500,
+      6
+     ],
+     [
+      "0",
+      600,
+      4
+     ]
+    ],
+    "styles": {
+     "Standard": 10
+    }
+   },
+   "dimensions": []
+  },
+  {
+   "window": {
+    "layout": "3",
+    "scale": 300.0,
+    "cx": 49522.81165161589,
+    "cy": 215472.82254801993,
+    "width": 116399.99186149918,
+    "height": 71399.99500782682,
+    "paper_cx": 240.7902055451984,
+    "paper_cy": 173.6454689479178,
+    "paper_w": 388.0,
+    "paper_h": 238.0
+   },
+   "entity_types": {
+    "LWPOLYLINE": 1308,
+    "INSERT": 574,
+    "CIRCLE": 267,
+    "LINE": 215,
+    "MTEXT": 81,
+    "HATCH": 53,
+    "ARC": 33,
+    "DIMENSION": 19
+   },
+   "layers": [
+    {
+     "layer": "0",
+     "entities": 2447,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 0,
+     "plot": true
+    },
+    {
+     "layer": "EVAC 1",
+     "entities": 56,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": -3,
+     "plot": true
+    },
+    {
+     "layer": "02-Wall",
+     "entities": 47,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 13,
+     "plot": true
+    }
+   ],
+   "hatches": [
+    {
+     "layer": "0",
+     "pattern": "ANSI31",
+     "scale": 1000.0,
+     "angle": 90.0,
+     "color": 0,
+     "count": 21
+    },
+    {
+     "layer": "0",
+     "pattern": "ANSI31",
+     "scale": 1000.0,
+     "angle": 180.0,
+     "color": 0,
+     "count": 13
+    },
+    {
+     "layer": "0",
+     "pattern": "SOLID",
+     "scale": 1,
+     "angle": 0,
+     "color": 252,
+     "count": 8
+    },
+    {
+     "layer": "0",
+     "pattern": "ANSI31",
+     "scale": 1000.0,
+     "angle": 0.0,
+     "color": 0,
+     "count": 6
+    },
+    {
+     "layer": "0",
+     "pattern": "ANSI31",
+     "scale": 1.0,
+     "angle": 90.0,
+     "color": 0,
+     "count": 2
+    },
+    {
+     "layer": "0",
+     "pattern": "ANSI31",
+     "scale": 1.0,
+     "angle": 0.0,
+     "color": 0,
+     "count": 1
+    },
+    {
+     "layer": "0",
+     "pattern": "ANSI31",
+     "scale": 0.974,
+     "angle": 0.0,
+     "color": 0,
+     "count": 1
+    },
+    {
+     "layer": "0",
+     "pattern": "SOLID",
+     "scale": 1,
+     "angle": 0,
+     "color": 0,
+     "count": 1
+    }
+   ],
+   "blocks": [
+    {
+     "block": "Knitting Machine",
+     "count": 158,
+     "layers": {
+      "0": 158
+     },
+     "mirrored": 80,
+     "common_scale_rot": [
+      [
+       1.0,
+       0,
+       158
+      ]
+     ],
+     "defined": true,
+     "width": 978.7,
+     "height": 2512.9,
+     "geom_centre": [
+      7815.4,
+      78562.2
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "Edges"
+     ]
+    },
+    {
+     "block": "*U674",
+     "count": 82,
+     "layers": {
+      "0": 82
+     },
+     "mirrored": 51,
+     "common_scale_rot": [
+      [
+       0.948,
+       90.0,
+       27
+      ],
+      [
+       0.948,
+       270.0,
+       27
+      ],
+      [
+       0.948,
+       0,
+       22
+      ],
+      [
+       0.948,
+       180.0,
+       5
+      ]
+     ],
+     "defined": true,
+     "width": 680.6,
+     "height": 1312.2,
+     "geom_centre": [
+      -21.9,
+      -47.9
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": true,
+     "layers_inside": [
+      "PISOS",
+      "PLUMA01"
+     ]
+    },
+    {
+     "block": "steel",
+     "count": 69,
+     "layers": {
+      "0": 69
+     },
+     "mirrored": 65,
+     "common_scale_rot": [
+      [
+       1.0,
+       0,
+       59
+      ],
+      [
+       1.0,
+       270.0,
+       10
+      ]
+     ],
+     "defined": true,
+     "width": 300.0,
+     "height": 300.0,
+     "geom_centre": [
+      3088402.0,
+      -1500520.0
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "Human",
+     "count": 52,
+     "layers": {
+      "0": 52
+     },
+     "mirrored": 26,
+     "common_scale_rot": [
+      [
+       1.0,
+       0,
+       21
+      ],
+      [
+       1,
+       180.0,
+       20
+      ],
+      [
+       1,
+       270.0,
+       5
+      ],
+      [
+       1.0,
+       90.0,
+       4
+      ]
+     ],
+     "defined": true,
+     "width": 622.5,
+     "height": 601.7,
+     "geom_centre": [
+      3139951.7,
+      -1513784.3
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "A$C41437C33",
+     "count": 50,
+     "layers": {
+      "0": 50
+     },
+     "mirrored": 50,
+     "common_scale_rot": [
+      [
+       35.451,
+       90.0,
+       32
+      ],
+      [
+       35.995,
+       0,
+       11
+      ],
+      [
+       35.451,
+       0,
+       7
+      ]
+     ],
+     "defined": true,
+     "width": 18.9,
+     "height": 33.0,
+     "geom_centre": [
+      -7.4,
+      16.5
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "DIM"
+     ]
+    },
+    {
+     "block": "Smoke",
+     "count": 41,
+     "layers": {
+      "0": 41
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       1.02,
+       0,
+       41
+      ]
+     ],
+     "defined": true,
+     "width": 653.5,
+     "height": 653.5,
+     "geom_centre": [
+      67521.5,
+      101522.5
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "Edges"
+     ]
+    },
+    {
+     "block": "tyhjy",
+     "count": 30,
+     "layers": {
+      "0": 30
+     },
+     "mirrored": 15,
+     "common_scale_rot": [
+      [
+       1,
+       270.0,
+       30
+      ]
+     ],
+     "defined": true,
+     "width": 1233.2,
+     "height": 2040.0,
+     "geom_centre": [
+      85204.8,
+      170606.0
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "*U385",
+     "count": 18,
+     "layers": {
+      "0": 18
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       1786.422,
+       270.0,
+       18
+      ]
+     ],
+     "defined": true,
+     "width": 0.4,
+     "height": 0.4,
+     "geom_centre": [
+      -0.1,
+      0.0
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": true,
+     "layers_inside": [
+      "COLOR 30"
+     ]
+    },
+    {
+     "block": "A$C30A24CF6",
+     "count": 18,
+     "layers": {
+      "EVAC 1": 18
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       759.992,
+       0,
+       18
+      ]
+     ],
+     "defined": true,
+     "width": 1.3,
+     "height": 1.1,
+     "geom_centre": [
+      0.0,
+      -0.5
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "EVAC 5"
+     ]
+    },
+    {
+     "block": "A$C7F556C88",
+     "count": 14,
+     "layers": {
+      "0": 14
+     },
+     "mirrored": 8,
+     "common_scale_rot": [
+      [
+       1.176,
+       0,
+       7
+      ],
+      [
+       1.176,
+       270.0,
+       5
+      ],
+      [
+       1.176,
+       90.0,
+       1
+      ],
+      [
+       0.961,
+       90.0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 850.0,
+     "height": 800.0,
+     "geom_centre": [
+      425.0,
+      400.0
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "Alarm",
+     "count": 8,
+     "layers": {
+      "0": 8
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       0.535,
+       0,
+       8
+      ]
+     ],
+     "defined": true,
+     "width": 674.2,
+     "height": 1474.3,
+     "geom_centre": [
+      1.6,
+      283.2
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "sign 13",
+     "count": 6,
+     "layers": {
+      "0": 6
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       4.575,
+       90.0,
+       3
+      ],
+      [
+       4.228,
+       90.0,
+       3
+      ]
+     ],
+     "defined": true,
+     "width": 182.4,
+     "height": 182.4,
+     "geom_centre": [
+      0.0,
+      91.2
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "*U710",
+     "count": 6,
+     "layers": {
+      "0": 6
+     },
+     "mirrored": 5,
+     "common_scale_rot": [
+      [
+       0.948,
+       180.0,
+       5
+      ],
+      [
+       0.948,
+       270.0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 680.6,
+     "height": 1312.2,
+     "geom_centre": [
+      21.9,
+      47.9
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": true,
+     "layers_inside": [
+      "PISOS",
+      "PLUMA01"
+     ]
+    },
+    {
+     "block": "kkuk",
+     "count": 4,
+     "layers": {
+      "0": 4
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       0.38,
+       0,
+       4
+      ]
+     ],
+     "defined": true,
+     "width": 2459.6,
+     "height": 2608.6,
+     "geom_centre": [
+      183908.5,
+      15257.5
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "SPRINKLER"
+     ]
+    },
+    {
+     "block": "A$C7AF54601",
+     "count": 3,
+     "layers": {
+      "0": 3
+     },
+     "mirrored": 2,
+     "common_scale_rot": [
+      [
+       1.0,
+       180.0,
+       1
+      ],
+      [
+       1,
+       90.0,
+       1
+      ],
+      [
+       1.0,
+       270.0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 700.0,
+     "height": 720.0,
+     "geom_centre": [
+      350.0,
+      360.0
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "Exit",
+     "count": 3,
+     "layers": {
+      "0": 3
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       1.914,
+       0,
+       2
+      ],
+      [
+       1.914,
+       90.0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 1710.2,
+     "height": 539.1,
+     "geom_centre": [
+      124.4,
+      -39.8
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "AIR COMPRESSOR TOP",
+     "count": 3,
+     "layers": {
+      "0": 3
+     },
+     "mirrored": 3,
+     "common_scale_rot": [
+      [
+       1.113,
+       180.0,
+       3
+      ]
+     ],
+     "defined": true,
+     "width": 1321.6,
+     "height": 449.3,
+     "geom_centre": [
+      660.8,
+      224.6
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "yiu8i",
+     "count": 2,
+     "layers": {
+      "0": 2
+     },
+     "mirrored": 1,
+     "common_scale_rot": [
+      [
+       1.125,
+       180.0,
+       1
+      ],
+      [
+       1.125,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 403.2,
+     "height": 493.7,
+     "geom_centre": [
+      -449029.8,
+      153103.3
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "uikji",
+     "count": 2,
+     "layers": {
+      "0": 2
+     },
+     "mirrored": 1,
+     "common_scale_rot": [
+      [
+       0.952,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 620.1,
+     "height": 639.4,
+     "geom_centre": [
+      25011.8,
+      -74737.3
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "uuk",
+     "count": 2,
+     "layers": {
+      "0": 2
+     },
+     "mirrored": 2,
+     "common_scale_rot": [
+      [
+       0.473,
+       6.5,
+       2
+      ]
+     ],
+     "defined": true,
+     "width": 4330.2,
+     "height": 4378.6,
+     "geom_centre": [
+      140982.3,
+      561045.0
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "hjjk",
+     "count": 2,
+     "layers": {
+      "02-Wall": 2
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       0.686,
+       90.0,
+       2
+      ]
+     ],
+     "defined": true,
+     "width": 2221.1,
+     "height": 3280.5,
+     "geom_centre": [
+      -30777.9,
+      82260.6
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "CEN"
+     ]
+    },
+    {
+     "block": "hom",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       2153.856,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 0.6,
+     "height": 0.6,
+     "geom_centre": [
+      582.8,
+      197.4
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "3",
+      "P"
+     ]
+    }
+   ],
+   "text": {
+    "inline_fonts": {
+     "Times New Roman": 41,
+     "Limon S1 L": 38,
+     "Limon S1": 4
+    },
+    "heights": [
+     [
+      "EVAC 1",
+      600,
+      28
+     ],
+     [
+      "0",
+      500,
+      26
+     ],
+     [
+      "0",
+      480,
+      9
+     ],
+     [
+      "0",
+      600,
+      5
+     ],
+     [
+      "EVAC 1",
+      550,
+      5
+     ],
+     [
+      "EVAC 1",
+      500,
+      5
+     ],
+     [
+      "0",
+      450,
+      3
+     ]
+    ],
+    "styles": {
+     "Standard": 81
+    }
+   },
+   "dimensions": [
+    {
+     "dimstyle": "1-300",
+     "count": 19,
+     "dimscale": 600.0,
+     "dimtxt": 1.0,
+     "dimasz": 0.7,
+     "dimblk": "_Oblique",
+     "dimexe": 0.38,
+     "dimexo": 3.0,
+     "dimgap": 0.3,
+     "dimtad": 1,
+     "dimdec": 0,
+     "dimtxsty": "Standard"
+    }
+   ]
+  },
+  {
+   "window": {
+    "layout": "3",
+    "scale": 260.0,
+    "cx": 211599.05011870572,
+    "cy": 14615.444113672012,
+    "width": 62950.443801966736,
+    "height": 7084.433195446677,
+    "paper_cx": 344.3929787916907,
+    "paper_cy": 68.26935281515125,
+    "paper_w": 242.1166272836099,
+    "paper_h": 27.24776773446683
+   },
+   "entity_types": {
+    "MTEXT": 19,
+    "INSERT": 8,
+    "HATCH": 1
+   },
+   "layers": [
+    {
+     "layer": "0",
+     "entities": 18,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 0,
+     "plot": true
+    },
+    {
+     "layer": "EVAC 1",
+     "entities": 10,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": -3,
+     "plot": true
+    }
+   ],
+   "hatches": [
+    {
+     "layer": "0",
+     "pattern": "SOLID",
+     "scale": 1,
+     "angle": 0,
+     "color": 85,
+     "count": 1
+    }
+   ],
+   "blocks": [
+    {
+     "block": "A$C30A24CF6",
+     "count": 1,
+     "layers": {
+      "EVAC 1": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       1059.134,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 1.3,
+     "height": 1.1,
+     "geom_centre": [
+      0.0,
+      -0.5
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "EVAC 5"
+     ]
+    },
+    {
+     "block": "sign 13",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       6.67,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 182.4,
+     "height": 182.4,
+     "geom_centre": [
+      0.0,
+      91.2
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "Alarm",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       1.199,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 674.2,
+     "height": 1474.3,
+     "geom_centre": [
+      1.6,
+      283.2
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0"
+     ]
+    },
+    {
+     "block": "*U448",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       3466.805,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 0.4,
+     "height": 0.4,
+     "geom_centre": [
+      0.0,
+      0.1
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": true,
+     "layers_inside": [
+      "COLOR 30"
+     ]
+    },
+    {
+     "block": "A$C41437C33",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       55.39,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 18.9,
+     "height": 33.0,
+     "geom_centre": [
+      -7.4,
+      16.5
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "DIM"
+     ]
+    },
+    {
+     "block": "hom",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       3253.381,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 0.6,
+     "height": 0.6,
+     "geom_centre": [
+      582.8,
+      197.4
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "3",
+      "P"
+     ]
+    },
+    {
+     "block": "Smoke",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       2.416,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 653.5,
+     "height": 653.5,
+     "geom_centre": [
+      67521.5,
+      101522.5
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "Edges"
+     ]
+    },
+    {
+     "block": "kkuk",
+     "count": 1,
+     "layers": {
+      "0": 1
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       0.675,
+       0,
+       1
+      ]
+     ],
+     "defined": true,
+     "width": 2459.6,
+     "height": 2608.6,
+     "geom_centre": [
+      183908.5,
+      15257.5
+     ],
+     "far_from_base": true,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "0",
+      "SPRINKLER"
+     ]
+    }
+   ],
+   "text": {
+    "inline_fonts": {
+     "Limon S1 L": 9,
+     "Times New Roman": 9,
+     "Limon R1 L": 1
+    },
+    "heights": [
+     [
+      "0",
+      600,
+      9
+     ],
+     [
+      "EVAC 1",
+      500,
+      9
+     ],
+     [
+      "0",
+      700,
+      1
+     ]
+    ],
+    "styles": {
+     "Standard": 19
+    }
+   },
+   "dimensions": []
+  },
+  {
+   "window": {
+    "layout": "3",
+    "scale": 260.0,
+    "cx": 171863.47362518264,
+    "cy": 23209.14987515798,
+    "width": 14743.912438747448,
+    "height": 28746.99326295362,
+    "paper_cx": 788.698808711172,
+    "paper_cy": 109.9281383760787,
+    "paper_w": 56.70734535423054,
+    "paper_h": 110.5653388563218
+   },
+   "entity_types": {
+    "MTEXT": 10,
+    "CIRCLE": 2
+   },
+   "layers": [
+    {
+     "layer": "0",
+     "entities": 6,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 0,
+     "plot": true
+    },
+    {
+     "layer": "EVAC 1",
+     "entities": 6,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": -3,
+     "plot": true
+    }
+   ],
+   "hatches": [],
+   "blocks": [],
+   "text": {
+    "inline_fonts": {
+     "Times New Roman": 6,
+     "Limon S1 L": 4
+    },
+    "heights": [
+     [
+      "EVAC 1",
+      500,
+      6
+     ],
+     [
+      "0",
+      600,
+      4
+     ]
+    ],
+    "styles": {
+     "Standard": 10
+    }
+   },
+   "dimensions": []
+  },
+  {
+   "window": {
+    "layout": "4",
+    "scale": 200.0,
+    "cx": 312735.64313335903,
+    "cy": 23433.152813671855,
+    "width": 77599.99538978029,
+    "height": 47599.99717208172,
+    "paper_cx": 240.7902055451984,
+    "paper_cy": 173.6454689479178,
+    "paper_w": 388.0,
+    "paper_h": 238.0
+   },
+   "entity_types": {
+    "SPLINE": 968,
+    "LINE": 116,
+    "LWPOLYLINE": 88,
+    "ARC": 43,
+    "MTEXT": 37,
+    "HATCH": 14,
+    "CIRCLE": 14,
+    "INSERT": 5,
+    "SOLID": 1
+   },
+   "layers": [
+    {
+     "layer": "PDF4_Geometry",
+     "entities": 915,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": -3,
+     "plot": true
+    },
+    {
+     "layer": "0",
+     "entities": 367,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 0,
+     "plot": true
+    },
+    {
+     "layer": "PDF4_Solid Fills",
+     "entities": 2,
+     "color": 7,
+     "true_color": 16777215,
+     "linetype": "Continuous",
+     "lineweight": -3,
+     "plot": true
+    },
+    {
+     "layer": "EVAC 1",
+     "entities": 1,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": -3,
+     "plot": true
+    },
+    {
+     "layer": "-d",
+     "entities": 1,
+     "color": 2,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": -3,
+     "plot": true
+    }
+   ],
+   "hatches": [
+    {
+     "layer": "0",
+     "pattern": "SOLID,_O",
+     "scale": 1,
+     "angle": 0,
+     "color": 67,
+     "count": 3
+    },
+    {
+     "layer": "0",
+     "pattern": "SOLID",
+     "scale": 1,
+     "angle": 0,
+     "color": 256,
+     "count": 3
+    },
+    {
+     "layer": "0",
+     "pattern": "SOLID",
+     "scale": 1,
+     "angle": 0,
+     "color": 67,
+     "count": 2
+    },
+    {
+     "layer": "-d",
+     "pattern": "AR-CONC",
+     "scale": 84.375,
+     "angle": 0.0,
+     "color": 15,
+     "count": 1
+    },
+    {
+     "layer": "0",
+     "pattern": "ANSI31",
+     "scale": 562.5,
+     "angle": 0.0,
+     "color": 8,
+     "count": 1
+    },
+    {
+     "layer": "0",
+     "pattern": "ANSI37",
+     "scale": 1000.0,
+     "angle": 0.0,
+     "color": 0,
+     "count": 1
+    },
+    {
+     "layer": "0",
+     "pattern": "AR-CONC",
+     "scale": 100.0,
+     "angle": 0.0,
+     "color": 256,
+     "count": 1
+    },
+    {
+     "layer": "PDF4_Solid Fills",
+     "pattern": "SOLID",
+     "scale": 1,
+     "angle": 0,
+     "color": 7,
+     "count": 1
+    },
+    {
+     "layer": "0",
+     "pattern": "ZIGZAG",
+     "scale": 1000.0,
+     "angle": 0.0,
+     "color": 67,
+     "count": 1
+    }
+   ],
+   "blocks": [
+    {
+     "block": "Sewage",
+     "count": 5,
+     "layers": {
+      "0": 5
+     },
+     "mirrored": 0,
+     "common_scale_rot": [
+      [
+       1,
+       0,
+       5
+      ]
+     ],
+     "defined": true,
+     "width": 10529.1,
+     "height": 7566.1,
+     "geom_centre": [
+      0.0,
+      2939.3
+     ],
+     "far_from_base": false,
+     "base_point": [
+      0.0,
+      0.0
+     ],
+     "attdefs": [],
+     "is_anonymous": false,
+     "layers_inside": [
+      "-d",
+      "0"
+     ]
+    }
+   ],
+   "text": {
+    "inline_fonts": {
+     "Times New Roman": 32,
+     "Limon S1 L": 24
+    },
+    "heights": [
+     [
+      "0",
+      450,
+      22
+     ],
+     [
+      "0",
+      400,
+      10
+     ],
+     [
+      "0",
+      362,
+      3
+     ],
+     [
+      "0",
+      500,
+      1
+     ],
+     [
+      "EVAC 1",
+      700,
+      1
+     ]
+    ],
+    "styles": {
+     "Standard": 34,
+     "PDF Arial": 3
+    }
+   },
+   "dimensions": []
+  },
+  {
+   "window": {
+    "layout": "4",
+    "scale": 260.0,
+    "cx": 171863.47362518264,
+    "cy": 23209.14987515798,
+    "width": 14743.912438747448,
+    "height": 28746.99326295362,
+    "paper_cx": 788.698808711172,
+    "paper_cy": 109.9281383760787,
+    "paper_w": 56.70734535423054,
+    "paper_h": 110.5653388563218
+   },
+   "entity_types": {
+    "MTEXT": 10,
+    "CIRCLE": 2
+   },
+   "layers": [
+    {
+     "layer": "0",
+     "entities": 6,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": 0,
+     "plot": true
+    },
+    {
+     "layer": "EVAC 1",
+     "entities": 6,
+     "color": 7,
+     "true_color": null,
+     "linetype": "Continuous",
+     "lineweight": -3,
+     "plot": true
+    }
+   ],
+   "hatches": [],
+   "blocks": [],
+   "text": {
+    "inline_fonts": {
+     "Times New Roman": 6,
+     "Limon S1 L": 4
+    },
+    "heights": [
+     [
+      "EVAC 1",
+      500,
+      6
+     ],
+     [
+      "0",
+      600,
+      4
+     ]
+    ],
+    "styles": {
+     "Standard": 10
+    }
+   },
+   "dimensions": []
+  }
+ ]
+}

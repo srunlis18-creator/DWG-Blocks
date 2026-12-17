@@ -1,0 +1,8 @@
+- [House style reference](house-style-reference.md) — Sein = style master, Kniteracy = complete set, HK Meitai (INPUT/TEMPLATE) = boundary-wall + hatch template; style in DATA/house_style/
+- [accoreconsole from Bash](accoreconsole-from-bash.md) — MSYS mangles /i /s; use subprocess or MSYS_NO_PATHCONV=1, CRLF script, QUIT
+- [Learn without asking](learn-without-asking.md) — learning passes record findings as INFERRED; no verify questions
+- [Copy references before drafting](copy-references-before-drafting.md) — measure how Kniteracy/library draw an element (evac path, exit set, window) before drawing it
+- [Sheet review rules 2026-12-15](sheet-review-rules-2026-12-15.md) — thin symbols, no hatch lw, windows outside, pasted legend at text h/2, no EN notes, drawer ធួនធីដាវ
+- [One file per project](one-file-per-project.md) — all sheets as layouts of one DWG + one PDF; no revision files; ask before deleting old ones
+- [DWG only, PDF on confirm](dwg-only-pdf-on-confirm.md) — no DXF outputs; plot PDF only after the user confirms
+- [Site sheet scale](site-sheet-scale.md) — 01-SITE viewport = our plot at close scale (1:350), not whole park; edit DWG in place

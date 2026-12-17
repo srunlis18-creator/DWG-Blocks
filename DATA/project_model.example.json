@@ -1,0 +1,68 @@
+{
+  "project": {
+    "name": "Example Factory",
+    "units": "mm",
+    "language": [
+      "km",
+      "en"
+    ]
+  },
+  "source_files": [],
+  "site": {
+    "boundary": {
+      "status": "UNRESOLVED",
+      "vertices": []
+    },
+    "road": {
+      "status": "UNRESOLVED",
+      "geometry": null
+    },
+    "gate": {
+      "status": "UNRESOLVED",
+      "geometry": null
+    },
+    "facilities": []
+  },
+  "production_building": {
+    "footprint": {
+      "status": "UNRESOLVED",
+      "width_mm": null,
+      "depth_mm": null
+    },
+    "grid_x": {
+      "expression": null,
+      "status": "UNRESOLVED",
+      "spacings_mm": [],
+      "coordinates_mm": []
+    },
+    "grid_y": {
+      "expression": null,
+      "status": "UNRESOLVED",
+      "spacings_mm": [],
+      "coordinates_mm": []
+    },
+    "column_system": {
+      "type": "UNRESOLVED",
+      "concrete_default_mm": [
+        300,
+        300
+      ],
+      "steel_default_description": "200x300x6x8 mm",
+      "status": "DEFAULT"
+    },
+    "external_wall": {
+      "thickness_mm": 200,
+      "status": "DEFAULT"
+    },
+    "office_wall": {
+      "thickness_mm": 100,
+      "status": "DEFAULT"
+    },
+    "doors": [],
+    "exit_safety_symbols": [],
+    "production_areas": []
+  },
+  "office_canteen_buildings": [],
+  "sheets": [],
+  "approval_register": []
+}

@@ -1,0 +1,11 @@
+# Keep CAD/PDF/image files byte-identical (no line-ending conversion)
+*.dwg binary
+*.dwt binary
+*.dxf -text
+*.pdf binary
+*.png binary
+*.jpg binary
+*.JPG binary
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf

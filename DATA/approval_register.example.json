@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "A-001",
+      "topic": "Grid spacing",
+      "question": "Confirm X/Y grid expressions and grid labels.",
+      "source": "PDF / sketch / user",
+      "status": "UNRESOLVED",
+      "blocks_final_issue": true
+    },
+    {
+      "id": "A-002",
+      "topic": "Column system",
+      "question": "Confirm concrete or steel column arrangement and steel profile interpretation.",
+      "source": "User default / structural drawing",
+      "status": "UNRESOLVED",
+      "blocks_final_issue": true
+    },
+    {
+      "id": "A-003",
+      "topic": "Facility locations",
+      "question": "Confirm coordinates / arrangement for each site facility not dimensioned in source.",
+      "source": "Site plan / user",
+      "status": "UNRESOLVED",
+      "blocks_final_issue": true
+    }
+  ]
+}

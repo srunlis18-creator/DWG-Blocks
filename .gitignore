@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# AutoCAD lock / backup / log files
+*.bak
+*.dwl
+*.dwl2
+*.log
+*.err
+plot.log
+
+# Regenerable intermediates (rebuilt by the scripts)
+OUTPUT/WORK/
+OUTPUT/DXF/
+
+# Local-only Claude settings
+.claude/settings.local.json
+
+# Client inputs, outputs and job data never go to this (public) repo
+INPUT/
+OUTPUT/
+DATA/projects/
+DATA/approval_register.json
+*.dwg
+*.pdf
