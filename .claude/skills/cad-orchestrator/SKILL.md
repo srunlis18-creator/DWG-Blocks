@@ -23,3 +23,6 @@ A user asks to create or update a coordinated factory/site CAD drawing package.
 - Keep site plan, production plan, and ancillary plans coordinated.
 - Maintain stable facility IDs and synchronized legend numbering.
 - Record each generated file path and verify that it exists and opens.
+
+## Order of work (user's FACTORY TEMPLATE Flows, 2026-12-21)
+For a new factory run Flow B (site) and Flow A (each production building) from `KNOWLEDGE/FACTORY_TEMPLATE.md`, using `INPUT/BLOCKS/FACTORY TEMPLATE.dwg` symbols and `Blocks.dwg` named blocks. Inputs to look for: Google-map image + link (`INPUT/Google Map`), sketches (`INPUT/SKETCH`), ministry PDF for name/address (`INPUT/PDF`).

@@ -1,938 +1,1113 @@
 {
- "_about": "House drafting style learned from the office's own drawings. Measured values are SOURCE (read from the DWG via AutoCAD DXFOUT + ezdxf). Role names (what a block is FOR) are INFERRED from the rendered catalogues and the plotted legends; the user asked that they be learned, not sent back for verification. Generators must read this file instead of hard-coding layers/blocks.",
- "version": 5,
- "date": "2026-12-14",
- "references": {
-  "style_master": {
-   "file": "INPUT/TEMPLATE/Sein Together (Cambodia) Co.,ltd 31 10 2026.dwg",
-   "role": "Full house-style redraw (walls, columns, doors, safety, roof, sheets). Use as the template + block library (copy, never edit).",
-   "profile": "DATA/house_style/sein_profile.json"
-  },
-  "worked_example": {
-   "client_pdf": "INPUT/HK METAI from client.pdf",
-   "our_dwg": "INPUT/HK MEITAI_dwg.dwg",
-   "our_pdf": "INPUT/HK MEITAI_Output.pdf",
-   "profile": "DATA/house_style/hkmeitai_profile.json",
-   "what_was_done": "Client A4 PDF (vector, no text layer) imported with PDFIMPORT onto layer 'PDF23_0' at true size, then house content added on top: Khmer+English room labels, zone outlines, workers/equipment, safety symbols, evacuation arrows, exits, dimensions, A3 sheets with title block TITLE_2, legend viewport. The building shell (walls/columns/stairs) was LEFT as the imported PDF linework - it is not redrawn in house wall/column style.",
-   "status": "SOURCE",
-   "note": "HK Meitai kept the client shell; per HS-04 that shortcut is NOT the method to follow."
-  },
-  "complete_set_reference": {
-   "dwg": "INPUT/Kniteracy Asia Company Limited 08 08 2026.dwg",
-   "pdf": "INPUT/PDF/Kniteracy Asia Company Limited_R04.pdf",
-   "profile": "DATA/house_style/kniteracy_profile.json",
-   "measure": "DATA/house_style/kniteracy_measure.json",
-   "role": "Our own complete 4-sheet submission set (same office template as Sein: SHEET title block, A3, DWG To PDF). Reference for the SET STRUCTURE (site plan + facility schedule, two production buildings with full evacuation/safety layout, WWTP flow chart), the 'steel' I-column block, exit safety clusters, and 1:300 annotation sizes.",
-   "drawn_by_date": "08-08-2026, checked 12-08-2026, revision R04",
-   "status": "SOURCE"
-  },
-  "wall_template": {
-   "file": "INPUT/TEMPLATE/HK MEITAI_dwg.dwg",
-   "dxf_copy": "OUTPUT/WORK/dwg2dxf/HK_MEITAI_dwg.dxf",
-   "role": "User pointed to this template (2026-12-14) for HOW TO DRAW THE BOUNDARY WALL WITH HATCH. Its house-redrawn production building (model x 1535332..1637132, y 491511..521711, 16 x 6350 grid) is the wall reference.",
-   "status": "SOURCE"
-  }
- },
- "units": {
-  "insunits": 4,
-  "unit": "mm",
-  "ltscale": 0.001,
-  "psltscale": 1,
-  "status": "SOURCE"
- },
- "walls": {
-  "gable_wall": {
-   "thickness_mm": 200,
-   "layer": "02-Wall",
-   "drawn_as": "closed rectangles span by span, column face to column face (e.g. 3250-3300 long on a 3600 grid)",
-   "hatch": {
-    "layer": "00",
-    "pattern": "ANSI31",
-    "scale": 700,
-    "angle_deg": [
-     0,
-     90
-    ]
-   },
-   "status": "APPROVED",
-   "decision": "HS-01"
-  },
-  "long_side_wall": {
-   "thickness_mm": 200,
-   "layer": "02-Wall",
-   "drawn_as": "same as gable: span by span, column face to column face (CLAUDE.md rule)",
-   "hatch": {
-    "layer": "00",
-    "pattern": "ANSI31",
-    "scale": 700
-   },
-   "status": "APPROVED",
-   "decision": "HS-01",
-   "superseded_house_practice": "Sein DWG drew the long sides 100 mm continuous with steel columns inside; not to be followed.",
-   "open": "A-023 (wall position on grid) is still an approval-register item for each job; house practice in Kniteracy is wall centred on the grid line, continuous through the centred column (walls.observed_kniteracy)."
-  },
-  "internal_partition": {
-   "thickness_mm": 100,
-   "layer": "01-Wall",
-   "drawn_as": "two parallel lines / thin rectangles, no hatch",
-   "status": "APPROVED",
-   "applies_to": "offices and rooms inside the factory",
-   "decision": "HS-01"
-  },
-  "layer_props": {
-   "01-Wall": {
-    "color": 7,
-    "lineweight_mm": 0.05
-   },
-   "02-Wall": {
-    "color": 7,
-    "lineweight_mm": 0.13
-   },
-   "00": {
-    "color": 7,
-    "lineweight_mm": 0.05
-   },
-   "status": "SOURCE"
-  },
-  "observed_kniteracy": {
-   "perimeter": "200 mm closed LWPOLYLINE strips on 02-Wall, CONTINUOUS along the wall line; the steel I-column is centred on the wall centreline (flanges project both sides), the wall is not broken at the column",
-   "internal_rooms": "100 mm closed strips on 02-Wall (offices, toilets, meeting rooms in Building A: 138 strips)",
-   "hatch": [
-    {
-     "layer": "00",
-     "pattern": "ANSI31",
-     "scale": 700,
-     "angle_deg": [
-      0,
-      90
-     ],
-     "used_for": "100 mm partitions (Building A)"
+  "_about": "House drafting style learned from the office's own drawings. Measured values are SOURCE (read from the DWG via AutoCAD DXFOUT + ezdxf). Role names (what a block is FOR) are INFERRED from the rendered catalogues and the plotted legends; the user asked that they be learned, not sent back for verification. Generators must read this file instead of hard-coding layers/blocks.",
+  "version": 5,
+  "date": "2026-12-21",
+  "references": {
+    "style_master": {
+      "file": "INPUT/TEMPLATE/Sein Together (Cambodia) Co.,ltd 31 10 2026.dwg",
+      "role": "Full house-style redraw (walls, columns, doors, safety, roof, sheets). Use as the template + block library (copy, never edit).",
+      "profile": "DATA/house_style/sein_profile.json"
     },
-    {
-     "layer": "0",
-     "pattern": "ANSI31",
-     "scale": 1000,
-     "angle_deg": [
-      90,
-      180
-     ],
-     "used_for": "200 mm perimeter walls at 1:300 (Buildings A and B)"
+    "worked_example": {
+      "client_pdf": "INPUT/HK METAI from client.pdf",
+      "our_dwg": "INPUT/HK MEITAI_dwg.dwg",
+      "our_pdf": "INPUT/HK MEITAI_Output.pdf",
+      "profile": "DATA/house_style/hkmeitai_profile.json",
+      "what_was_done": "Client A4 PDF (vector, no text layer) imported with PDFIMPORT onto layer 'PDF23_0' at true size, then house content added on top: Khmer+English room labels, zone outlines, workers/equipment, safety symbols, evacuation arrows, exits, dimensions, A3 sheets with title block TITLE_2, legend viewport. The building shell (walls/columns/stairs) was LEFT as the imported PDF linework - it is not redrawn in house wall/column style.",
+      "status": "SOURCE",
+      "note": "HK Meitai kept the client shell; per HS-04 that shortcut is NOT the method to follow."
+    },
+    "complete_set_reference": {
+      "dwg": "INPUT/Kniteracy Asia Company Limited 08 08 2026.dwg",
+      "pdf": "INPUT/PDF/Kniteracy Asia Company Limited_R04.pdf",
+      "profile": "DATA/house_style/kniteracy_profile.json",
+      "measure": "DATA/house_style/kniteracy_measure.json",
+      "role": "Our own complete 4-sheet submission set (same office template as Sein: SHEET title block, A3, DWG To PDF). Reference for the SET STRUCTURE (site plan + facility schedule, two production buildings with full evacuation/safety layout, WWTP flow chart), the 'steel' I-column block, exit safety clusters, and 1:300 annotation sizes.",
+      "drawn_by_date": "08-08-2026, checked 12-08-2026, revision R04",
+      "status": "SOURCE"
+    },
+    "wall_template": {
+      "file": "INPUT/TEMPLATE/HK MEITAI_dwg.dwg",
+      "dxf_copy": "OUTPUT/WORK/dwg2dxf/HK_MEITAI_dwg.dxf",
+      "role": "User pointed to this template (2026-12-14) for HOW TO DRAW THE BOUNDARY WALL WITH HATCH. Its house-redrawn production building (model x 1535332..1637132, y 491511..521711, 16 x 6350 grid) is the wall reference.",
+      "status": "SOURCE"
     }
-   ],
-   "matches": "HS-01 exactly (boundary 200, rooms inside 100)",
-   "grid_relation": "wall centred on the column/grid line (evidence for register item A-023; house practice, Kniteracy)",
-   "status": "SOURCE"
   },
-  "window_block": {
-   "block": "window (Name Production in Factory.dwg) 1500 x 200 sliding window, base at wall centre; frame + 2 sashes in local -Y half (y -100..0), jamb ticks in +Y half",
-   "also_available": {
-    "window2": "double (2 x *U447)",
-    "Louver": "200 x 3022 louver, base on the outer face, body in -X"
-   },
-   "placement": "one per bay without a door, centred in the bay on the boundary wall line, wall opening = block width; rotation = angle(inward normal) + 90 so the frame is always on the inner side",
-   "references": "no window inserts exist in Sein / Kniteracy / HK Meitai model space - the convention is the library block itself",
-   "status": "INFERRED (orientation)"
+  "units": {
+    "insunits": 4,
+    "unit": "mm",
+    "ltscale": 0.001,
+    "psltscale": 1,
+    "status": "SOURCE"
   },
-  "observed_hkmeitai_template": {
-   "boundary_wall": "200 mm closed rectangles, one per span, centred on the grid line, STOPPING AT EACH COLUMN FACE (6150 piece + 200 gap on a 6350 grid); the C1 column (200x200 in that DWG) sits in the gap with its own AR-CONC fill; corners: column at the corner, both walls stop at its faces (no mitre, no overlap); windows drawn as lines inside the wall piece",
-   "hatched_wall": "outline = 2 LINEs on 02-Wall; fill = one HATCH per wall piece, ANSI31 scale 1000 (imperial acad.pat definition, MEASUREMENT=0 -> 125 mm perpendicular line spacing), layer '1.wall' (layer colour 8), entity colour ByBlock, angle 0/90/180 per piece",
-   "layer_1_wall": {
-    "color": 8,
-    "lineweight": "default"
-   },
-   "status": "SOURCE"
-  },
-  "boundary_rule_current": {
-   "rule": "Boundary wall 200: one closed piece + one ANSI31 x1000 hatch per span between column faces and openings; outline on 02-Wall, hatch on layer 1.wall (colour 8), colour ByBlock. The wall never runs through a column and the hatch never covers the column fill.",
-   "source": "HS-01 (APPROVED) + HK Meitai template (user, 2026-12-14 'check template file' for wall with hatch / boundary wall)",
-   "supersedes": "Continuous mitred run with hatch on layer 00 through the columns (KH_FACTORY_0821 first issue) and the Kniteracy continuous-through-column practice",
-   "implemented_in": "ENGINE/client_redraw/build.py ShellBuilder.walls_doors_windows (column cuts) + model walls.hatch {layer, layer_color, color, model_scale}",
-   "status": "SOURCE"
-  }
- },
- "columns": {
-  "concrete": {
-   "block": "C1",
-   "definition_mm": [
-    300,
-    300
-   ],
-   "look": "300 x 300 square (02-Wall outline + AR-CONC hatch, +-150) + 4 centre ticks reaching +-200 (so the block bbox is 400 but the column is 300)",
-   "insert_layer": "0",
-   "placed_sizes_mm": {
-    "400x400": 28,
-    "266x266": 9,
-    "534x534": 6
-   },
-   "status": "SOURCE",
-   "note": "Library C1 (Name Production in Factory) square = 300: scale 1.0 = 300x300 DEFAULT. Measure the HATCH extent, never the block bbox (ticks). Same-name C1 in HK Meitai is 200x200 (+-100): block definitions differ per DWG. Earlier placed_sizes were read from bbox incl. ticks (x0.75 of the listed value is the square).",
-   "ticks_reach_mm": 400,
-   "correction": "2026-12-14: 'scale 0.75 for 300' was wrong (drew 225 mm columns in KH_FACTORY_0821 first issue); fixed."
-  },
-  "steel": {
-   "block": "column1",
-   "definition_mm": [
-    300,
-    350
-   ],
-   "look": "I-section, flanges and web hatched ANSI31",
-   "insert_layer": "01-Wall",
-   "placed_size_mm": [
-    342,
-    400
-   ],
-   "typical_scale": 1.143,
-   "orientation": "web perpendicular to the long wall, outer flange against the inner face of the long wall",
-   "status": "SOURCE",
-   "note": "Block geometry sits ~430 km from its base point: insert with the centred-insertion rule (see insertion_rules)."
-  },
-  "status": "SOURCE",
-  "steel_i_300": {
-   "block": "steel",
-   "definition_mm": [
-    300,
-    300
-   ],
-   "look": "I-section: two 300 flanges + web, flanges hatched ANSI31",
-   "insert_layer": "0",
-   "scale": 1.0,
-   "rotations_deg": [
-    0,
-    270
-   ],
-   "placement": "centred on the grid intersection; on perimeter walls the column straddles the 200 wall (wall continuous through the web)",
-   "counts": {
-    "building_A": 119,
-    "building_B": 69
-   },
-   "status": "SOURCE",
-   "note": "Geometry sits far from the base point: use the centred-insertion rule. Preferred steel column block for new jobs (scale 1 = 300x300); Sein's column1 (342x400) is the older variant."
-  }
- },
- "doors": {
-  "sliding": {
-   "block": "Slidding door5",
-   "definition_mm": [
-    102,
-    2000
-   ],
-   "placed_widths_mm": [
-    952,
-    1200,
-    1442,
-    2000
-   ],
-   "role_status": "INFERRED"
-  },
-  "sliding_large": {
-   "block": "door7",
-   "definition_mm": [
-    2500,
-    338
-   ],
-   "role_status": "INFERRED"
-  },
-  "rolling_shutter": {
-   "block": "Rolling door",
-   "definition_mm": [
-    3440,
-    180
-   ],
-   "insert_layer": "02-Wall",
-   "role_status": "INFERRED"
-  },
-  "single_swing": {
-   "block": "A$C7F556C88",
-   "definition_mm": [
-    850,
-    800
-   ],
-   "placed_scales": [
-    0.706,
-    0.824,
-    1.0,
-    1.176
-   ],
-   "role_status": "INFERRED"
-  },
-  "labels": "MTEXT on EVAC 1: Khmer (Limon S1 L) + English (Times New Roman), e.g. 'Unloading Door' / 'Loading Door'",
-  "status": "SOURCE",
-  "single_swing_700": {
-   "block": "A$C7AF54601",
-   "definition_mm": [
-    700,
-    720
-   ],
-   "look": "700 leaf + 90 deg arc + jambs",
-   "role_status": "INFERRED"
-  },
-  "double_swing_exit": "Exits drawn as two A$C7F556C88 leaves (pair), Exit sign block outside the opening, evacuation arrow pointing to the door (Kniteracy)."
- },
- "safety_symbols": {
-  "exit_sign": {
-   "block": "Exit",
-   "definition_mm": [
-    1710,
-    539
-   ],
-   "placed_scale_1_500": 2.328,
-   "role_status": "INFERRED",
-   "placed_scale_1_300": 1.914
-  },
-  "emergency_light": {
-   "block": "*U385",
-   "dynamic": true,
-   "look": "orange: two lamps + box",
-   "placed_mm": [
-    904,
-    935
-   ],
-   "role_status": "INFERRED",
-   "legend_block": "LE (orange twin-lamp, used in the paper-space legend)"
-  },
-  "fire_extinguisher": {
-   "block": "A$C41437C33",
-   "placed_mm": [
-    696,
-    1226
-   ],
-   "role_status": "INFERRED"
-  },
-  "alarm_button": {
-   "block": "Alarm",
-   "placed_mm": [
-    479,
-    1061
-   ],
-   "role_status": "INFERRED",
-   "placed_scale_1_300": 0.535
-  },
-  "first_aid": {
-   "block": "sign 13",
-   "placed_scale": 6.242,
-   "role_status": "INFERRED",
-   "placed_scale_1_300": [
-    4.228,
-    4.575
-   ]
-  },
-  "smoke_detector": {
-   "block": "Smoke",
-   "role_status": "INFERRED",
-   "placed_scale_1_300": 1.02
-  },
-  "electrical_main_switch": {
-   "block": "A$C30A24CF6",
-   "insert_layer": "EVAC 1",
-   "role_status": "INFERRED"
-  },
-  "evacuation_arrow": {
-   "blocks": [
-    "*U506",
-    "*U502"
-   ],
-   "dynamic": true,
-   "look": "green arrow",
-   "placed_scale": 0.902,
-   "role_status": "INFERRED",
-   "kniteracy_blocks": {
-    "*U674": "up (681x1312)",
-    "*U710": "down",
-    "*U386": "right (1312x681)",
-    "placed_scale": 0.948
-   }
-  },
-  "assembly_point": {
-   "block": "hom",
-   "role_status": "INFERRED"
-  },
-  "note": "Anonymous names (*U..., A$C...) are dynamic or copy-pasted blocks. Generators should copy them by name from the style master; a renamed, curated library is an open item.",
-  "status": "SOURCE",
-  "fire_hose_reel": {
-   "block": "kkuk",
-   "definition_mm": [
-    2460,
-    2609
-   ],
-   "placed_scale": 0.38,
-   "look": "red reel in a cabinet",
-   "legend": "Fire hose reel",
-   "role_status": "INFERRED"
-  },
-  "exit_cluster": {
-   "rule": "At every exit door, on the inside face of the wall beside the opening: emergency light (*U385) + manual alarm (Alarm) + fire extinguisher (A$C41437C33) side by side; a fire hose reel (kkuk) on the wall near main exits; Exit sign (Exit) outside the opening; evacuation arrows along aisles towards the exit; smoke detectors (Smoke) on a grid over every zone; electrical switch symbol (A$C30A24CF6) at each panel; first aid (sign 13) per zone.",
-   "assembly_area": "hom placed outside the building near exits, labelled 'Assembly area'",
-   "status": "SOURCE (Kniteracy sheets 02-03)"
-  },
-  "legend_order_kniteracy": [
-   "Electrical switch",
-   "Fire extinguisher",
-   "Emergency alarm",
-   "Smoke detector",
-   "First aid kit",
-   "Evacuate direction",
-   "Emergency light",
-   "Fire hose reel",
-   "Assembly area"
-  ],
-  "evacuation_path": {
-   "drawing": "path = TWO yellow edge lines at +/- width/2 with the green 'arrow' blocks on the centre line pointing to the nearest exit; NO dashed centre line",
-   "line_props": {
-    "layer": "0",
-    "color": 40,
-    "true_color": "0xF8D731",
-    "lineweight": 13,
-    "entities": "LINE / LWPOLYLINE / ARC"
-   },
-   "width_mm": {
-    "main": 2000,
-    "secondary": 1200,
-    "note": "Kniteracy main aisle 2000 (SOURCE, measured); secondary 1200 INFERRED"
-   },
-   "rules": [
-    "lines clipped to the building interior; open at the exit door (HK Meitai: the two lines start at the door jambs)",
-    "junctions/corners merge (union of corridor rectangles)",
-    "cut where they pass internal partitions (doors stay open)",
-    "production-zone outlines (same yellow, rounded) form the path edge where they abut an aisle"
-   ],
-   "source": "Kniteracy DWG (measured) + HK Meitai PDF + Sein PDF; user instruction 2026-12-10 'evacuation path ... is a path with width and yellow'",
-   "status": "SOURCE"
-  },
-  "exit_full_set": {
-   "source_block": "INPUT/BLOCKS/Factory Block.dwg : 'Full-set' (user's own arrangement, real size mm)",
-   "frame": "block local: wall centre line x=-1385 (200 wall), door centre y=0, +X into the building",
-   "layout": "from one jamb outward: fire alarm, fire extinguisher, electrical switch; from the other jamb: emergency light, first aid kit; Exit sign OUTSIDE centred on the opening, parallel to the wall (rot 90 on vertical walls); fire hose reel (kkuk) outside beside the Exit sign",
-   "placement": "symbols tight to the inner wall face (wall/2 + 50 + half symbol); upright (rot 0); the longer side faces the building middle; overlaps pushed apart with 50 mm gaps",
-   "children": [
-    {
-     "role": "fire_hose_reel",
-     "source_block": "kkuk",
-     "block": "kkuk",
-     "along": -2748.1,
-     "depth": -651.6,
-     "size_w": 934.5,
-     "size_h": 991.1,
-     "rotation": 0,
-     "mirror_x": false,
-     "mirror_y": false,
-     "layer": "0"
+  "walls": {
+    "gable_wall": {
+      "thickness_mm": 200,
+      "layer": "02-Wall",
+      "drawn_as": "closed rectangles span by span, column face to column face (e.g. 3250-3300 long on a 3600 grid)",
+      "hatch": {
+        "layer": "00",
+        "pattern": "ANSI31",
+        "scale": 700,
+        "angle_deg": [
+          0,
+          90
+        ]
+      },
+      "status": "APPROVED",
+      "decision": "HS-01"
     },
-    {
-     "role": "fire_extinguisher",
-     "source_block": "A$C41437C33",
-     "block": "A$C41437C33",
-     "along": 3231.5,
-     "depth": 684.7,
-     "size_w": 1169.1,
-     "size_h": 664.2,
-     "rotation": 90.0,
-     "mirror_x": true,
-     "mirror_y": false,
-     "layer": "0"
+    "long_side_wall": {
+      "thickness_mm": 200,
+      "layer": "02-Wall",
+      "drawn_as": "same as gable: span by span, column face to column face (CLAUDE.md rule)",
+      "hatch": {
+        "layer": "00",
+        "pattern": "ANSI31",
+        "scale": 700
+      },
+      "status": "APPROVED",
+      "decision": "HS-01",
+      "superseded_house_practice": "Sein DWG drew the long sides 100 mm continuous with steel columns inside; not to be followed.",
+      "open": "A-023 (wall position on grid) is still an approval-register item for each job; house practice in Kniteracy is wall centred on the grid line, continuous through the centred column (walls.observed_kniteracy)."
     },
-    {
-     "role": "electrical_switch",
-     "source_block": "A$C30A24CF6",
-     "block": "A$C30A24CF6",
-     "along": 4236.5,
-     "depth": 843.4,
-     "size_w": 1019.6,
-     "size_h": 805.1,
-     "rotation": 0,
-     "mirror_x": false,
-     "mirror_y": false,
-     "layer": "EVAC 1"
+    "internal_partition": {
+      "thickness_mm": 100,
+      "layer": "01-Wall",
+      "drawn_as": "two parallel lines / thin rectangles, no hatch",
+      "status": "APPROVED",
+      "applies_to": "offices and rooms inside the factory",
+      "decision": "HS-01"
     },
-    {
-     "role": "exit_sign",
-     "source_block": "Exit",
-     "block": "Exit",
-     "along": 31.9,
-     "depth": -602.0,
-     "size_w": 1031.5,
-     "size_h": 3272.5,
-     "rotation": 90.0,
-     "mirror_x": false,
-     "mirror_y": false,
-     "layer": "0"
+    "layer_props": {
+      "01-Wall": {
+        "color": 7,
+        "lineweight_mm": 0.05
+      },
+      "02-Wall": {
+        "color": 7,
+        "lineweight_mm": 0.13
+      },
+      "00": {
+        "color": 7,
+        "lineweight_mm": 0.05
+      },
+      "status": "SOURCE"
     },
-    {
-     "role": "arrow",
-     "source_block": "*U14",
-     "block": "arrow",
-     "along": -3.9,
-     "depth": 2723.4,
-     "size_w": 1244.3,
-     "size_h": 645.3,
-     "rotation": 270.0,
-     "mirror_x": false,
-     "mirror_y": false,
-     "layer": "0"
+    "observed_kniteracy": {
+      "perimeter": "200 mm closed LWPOLYLINE strips on 02-Wall, CONTINUOUS along the wall line; the steel I-column is centred on the wall centreline (flanges project both sides), the wall is not broken at the column",
+      "internal_rooms": "100 mm closed strips on 02-Wall (offices, toilets, meeting rooms in Building A: 138 strips)",
+      "hatch": [
+        {
+          "layer": "00",
+          "pattern": "ANSI31",
+          "scale": 700,
+          "angle_deg": [
+            0,
+            90
+          ],
+          "used_for": "100 mm partitions (Building A)"
+        },
+        {
+          "layer": "0",
+          "pattern": "ANSI31",
+          "scale": 1000,
+          "angle_deg": [
+            90,
+            180
+          ],
+          "used_for": "200 mm perimeter walls at 1:300 (Buildings A and B)"
+        }
+      ],
+      "matches": "HS-01 exactly (boundary 200, rooms inside 100)",
+      "grid_relation": "wall centred on the column/grid line (evidence for register item A-023; house practice, Kniteracy)",
+      "status": "SOURCE"
     },
-    {
-     "role": "first_aid",
-     "source_block": "sign 13",
-     "block": "sign 13",
-     "along": -2986.5,
-     "depth": 758.0,
-     "size_w": 771.1,
-     "size_h": 771.1,
-     "rotation": 90.0,
-     "mirror_x": false,
-     "mirror_y": false,
-     "layer": "0"
+    "window_block": {
+      "block": "window (Name Production in Factory.dwg) 1500 x 200 sliding window, base at wall centre; frame + 2 sashes in local -Y half (y -100..0), jamb ticks in +Y half",
+      "also_available": {
+        "window2": "double (2 x *U447)",
+        "Louver": "200 x 3022 louver, base on the outer face, body in -X"
+      },
+      "placement": "one per bay without a door, centred in the bay on the boundary wall line, wall opening = block width; rotation = angle(inward normal) + 90 so the frame is always on the inner side",
+      "references": "no window inserts exist in Sein / Kniteracy / HK Meitai model space - the convention is the library block itself",
+      "status": "INFERRED (orientation)"
     },
-    {
-     "role": "fire_alarm",
-     "source_block": "Alarm",
-     "block": "Alarm",
-     "along": 2212.5,
-     "depth": 798.0,
-     "size_w": 355.7,
-     "size_h": 788.5,
-     "rotation": 0,
-     "mirror_x": false,
-     "mirror_y": false,
-     "layer": "0"
+    "observed_hkmeitai_template": {
+      "boundary_wall": "200 mm closed rectangles, one per span, centred on the grid line, STOPPING AT EACH COLUMN FACE (6150 piece + 200 gap on a 6350 grid); the C1 column (200x200 in that DWG) sits in the gap with its own AR-CONC fill; corners: column at the corner, both walls stop at its faces (no mitre, no overlap); windows drawn as lines inside the wall piece",
+      "hatched_wall": "outline = 2 LINEs on 02-Wall; fill = one HATCH per wall piece, ANSI31 scale 1000 (imperial acad.pat definition, MEASUREMENT=0 -> 125 mm perpendicular line spacing), layer '1.wall' (layer colour 8), entity colour ByBlock, angle 0/90/180 per piece",
+      "layer_1_wall": {
+        "color": 8,
+        "lineweight": "default"
+      },
+      "status": "SOURCE"
     },
-    {
-     "role": "emergency_light",
-     "source_block": "*U17",
-     "block": "LE",
-     "along": -2227.3,
-     "depth": 559.8,
-     "size_w": 783.5,
-     "size_h": 757.4,
-     "rotation": 270.0,
-     "mirror_x": false,
-     "mirror_y": false,
-     "layer": "0"
+    "boundary_rule_current": {
+      "rule": "Boundary wall 200: one closed piece + one ANSI31 x1000 hatch per span between column faces and openings; outline on 02-Wall, hatch on layer 1.wall (colour 8), colour ByBlock. The wall never runs through a column and the hatch never covers the column fill.",
+      "source": "HS-01 (APPROVED) + HK Meitai template (user, 2026-12-14 'check template file' for wall with hatch / boundary wall)",
+      "supersedes": "Continuous mitred run with hatch on layer 00 through the columns (KH_FACTORY_0821 first issue) and the Kniteracy continuous-through-column practice",
+      "implemented_in": "ENGINE/client_redraw/build.py ShellBuilder.walls_doors_windows (column cuts) + model walls.hatch {layer, layer_color, color, model_scale}",
+      "status": "SOURCE"
     }
-   ],
-   "blocks_in_name_production_library": {
-    "light": "LE (Full-set uses anonymous *U17)",
-    "arrow": "arrow (Full-set *U14, skipped - network arrows used)"
-   },
-   "status": "SOURCE"
-  }
- },
- "equipment_and_site": {
-  "sewing_station": {
-   "block": "fggh"
   },
-  "sewing_line_30": {
-   "block": "Sewing line"
+  "columns": {
+    "concrete": {
+      "block": "C1",
+      "definition_mm": [
+        300,
+        300
+      ],
+      "look": "300 x 300 square (02-Wall outline + AR-CONC hatch, +-150) + 4 centre ticks reaching +-200 (so the block bbox is 400 but the column is 300)",
+      "insert_layer": "0",
+      "placed_sizes_mm": {
+        "400x400": 28,
+        "266x266": 9,
+        "534x534": 6
+      },
+      "status": "SOURCE",
+      "note": "Library C1 (Name Production in Factory) square = 300: scale 1.0 = 300x300 DEFAULT. Measure the HATCH extent, never the block bbox (ticks). Same-name C1 in HK Meitai is 200x200 (+-100): block definitions differ per DWG. Earlier placed_sizes were read from bbox incl. ticks (x0.75 of the listed value is the square).",
+      "ticks_reach_mm": 400,
+      "correction": "2026-12-14: 'scale 0.75 for 300' was wrong (drew 225 mm columns in KH_FACTORY_0821 first issue); fixed."
+    },
+    "steel": {
+      "block": "column1",
+      "definition_mm": [
+        300,
+        350
+      ],
+      "look": "I-section, flanges and web hatched ANSI31",
+      "insert_layer": "01-Wall",
+      "placed_size_mm": [
+        342,
+        400
+      ],
+      "typical_scale": 1.143,
+      "orientation": "web perpendicular to the long wall, outer flange against the inner face of the long wall",
+      "status": "SOURCE",
+      "note": "Block geometry sits ~430 km from its base point: insert with the centred-insertion rule (see insertion_rules)."
+    },
+    "status": "SOURCE",
+    "steel_i_300": {
+      "block": "steel",
+      "definition_mm": [
+        300,
+        300
+      ],
+      "look": "I-section: two 300 flanges + web, flanges hatched ANSI31",
+      "insert_layer": "0",
+      "scale": 1.0,
+      "rotations_deg": [
+        0,
+        270
+      ],
+      "placement": "centred on the grid intersection; on perimeter walls the column straddles the 200 wall (wall continuous through the web)",
+      "counts": {
+        "building_A": 119,
+        "building_B": 69
+      },
+      "status": "SOURCE",
+      "note": "Geometry sits far from the base point: use the centred-insertion rule. Preferred steel column block for new jobs (scale 1 = 300x300); Sein's column1 (342x400) is the older variant."
+    }
   },
-  "worker": {
-   "block": "Human"
+  "doors": {
+    "sliding": {
+      "block": "Slidding door5",
+      "definition_mm": [
+        102,
+        2000
+      ],
+      "placed_widths_mm": [
+        952,
+        1200,
+        1442,
+        2000
+      ],
+      "role_status": "INFERRED"
+    },
+    "sliding_large": {
+      "block": "door7",
+      "definition_mm": [
+        2500,
+        338
+      ],
+      "role_status": "INFERRED"
+    },
+    "rolling_shutter": {
+      "block": "Rolling door",
+      "definition_mm": [
+        3440,
+        180
+      ],
+      "insert_layer": "02-Wall",
+      "role_status": "INFERRED"
+    },
+    "single_swing": {
+      "block": "A$C7F556C88",
+      "definition_mm": [
+        850,
+        800
+      ],
+      "placed_scales": [
+        0.706,
+        0.824,
+        1.0,
+        1.176
+      ],
+      "role_status": "INFERRED"
+    },
+    "labels": "MTEXT on EVAC 1: Khmer (Limon S1 L) + English (Times New Roman), e.g. 'Unloading Door' / 'Loading Door'",
+    "status": "SOURCE",
+    "single_swing_700": {
+      "block": "A$C7AF54601",
+      "definition_mm": [
+        700,
+        720
+      ],
+      "look": "700 leaf + 90 deg arc + jambs",
+      "role_status": "INFERRED"
+    },
+    "double_swing_exit": "Exits drawn as two A$C7F556C88 leaves (pair), Exit sign block outside the opening, evacuation arrow pointing to the door (Kniteracy)."
   },
-  "office_chair": {
-   "block": "uikji"
-  },
-  "chair": {
-   "block": "yiu8i"
-  },
-  "wc": {
-   "block": "inodoro"
-  },
-  "wash_basin": {
-   "block": "urinal"
-  },
-  "fabric_pallet": {
-   "block": "Fabric"
-  },
-  "motorcycle_parking": {
-   "block": "motor",
-   "insert_layer": "02-Wall"
-  },
-  "car": {
-   "block": "00-GENERAL PLAN$0$4CW45YV5Y"
-  },
-  "hedge": {
-   "block": "A$C376C6B8F"
-  },
-  "palm_tree": {
-   "block": "A$C5A6D40E5"
-  },
-  "slope_arrow": {
-   "block": "xcc"
-  },
-  "role_status": "INFERRED",
-  "knitting_machine": {
-   "block": "Knitting Machine",
-   "size_mm": [
-    979,
-    2513
-   ]
-  },
-  "sewing_station_v2": {
-   "block": "Sewing4",
-   "size_mm": [
-    1012,
-    1050
-   ]
-  },
-  "ironing_station": {
-   "block": "tyhjy",
-   "size_mm": [
-    1233,
-    2040
-   ]
-  },
-  "air_compressor": {
-   "block": "AIR COMPRESSOR TOP",
-   "size_mm": [
-    1322,
-    449
-   ]
-  },
-  "boiler": {
-   "block": "hjjk",
-   "size_mm": [
-    2221,
-    3280
-   ]
-  },
-  "tree": {
-   "block": "uuk",
-   "size_mm": [
-    4330,
-    4379
-   ],
-   "placed_scale": 0.473
-  },
-  "sofa_set": {
-   "block": "Sofaq"
-  },
-  "worker_count_note": "Human blocks placed at every workstation (338 in Building A)"
- },
- "roof_site_plan": {
-  "hatch": {
-   "pattern": "PLASTI",
-   "scale": 6000,
-   "layer": "0"
-  },
-  "hk_variant": {
-   "pattern": "PLASTI",
-   "scale": 5000,
-   "layer": "CBC-TOLE"
-  },
-  "boundary_fence_hatch": {
-   "pattern": "AR-B816",
-   "scale": 14,
-   "layer": "0",
-   "role_status": "INFERRED"
-  },
-  "status": "SOURCE",
-  "kniteracy": {
-   "pattern": "PLASTI",
-   "scale": 6000,
-   "angle_deg": 90,
-   "layer": "0",
-   "color": 175,
-   "boundary": "site boundary drawn red (SOLID hatch/02-Wall colour 1) closed polyline",
-   "status": "SOURCE"
-  }
- },
- "annotation": {
-  "bilingual_label": "one MTEXT, Khmer first then English: {\\fLimon S1 L|...;<limon text>}{\\fTimes New Roman|...;<english>} on layer EVAC 1, centred (\\pxqc)",
-  "khmer_font": "Limon S1 L (body), Limon R1 L (titles) - legacy ASCII-mapped fonts, not Unicode",
-  "latin_font": "Times New Roman (labels), Arial (some)",
-  "model_text_height_mm": {
-   "1:200": 400,
-   "1:500": 800,
-   "1:550": 1000,
-   "1:700": 1200,
-   "1:900": 1600,
-   "1:300": [
-    500,
-    600
-   ],
-   "1:650": [
-    1300,
-    1400
-   ]
-  },
-  "rule_of_thumb": "label height on paper ~1.6-2.0 mm; model height = paper height x scale",
-  "dimstyles": {
-   "1-200": {
-    "dimscale": 200
-   },
-   "1-450": {
-    "dimscale": 900,
-    "dimtxt": 0.9,
-    "dimblk": "_Oblique"
-   },
-   "1-500": {
-    "dimscale": 1000
-   },
-   "1-300": {
-    "dimscale": 600,
-    "dimtxt": 1.0,
-    "dimasz": 0.7,
-    "dimblk": "_Oblique",
-    "dimexo": 3.0,
-    "dimgap": 0.3,
-    "dimtad": 1,
-    "dimdec": 0
-   }
-  },
-  "dimstyle_note": "Dimstyle names do not match their DIMSCALE (1-450 uses 900, 1-500 uses 1000). Pick by measured text size, not by name. Kniteracy 1-300 uses DIMSCALE 600 (same 2x pattern).",
-  "zone_outline": {
-   "layer": "01-Wall",
-   "color": 2,
-   "note": "production zones drawn as yellow rectangles",
-   "kniteracy": "yellow (colour 2) closed polylines with filleted (rounded) corners around each production zone"
-  },
-  "status": "SOURCE",
-  "grid_dimensions": "One chained dimension string per side along the column grid (e.g. 11 x 5000 + 7 x 5500) plus an overall dimension below it (93500), vertical string on the right (8 x 5000 + 6000 = 46000).",
-  "facility_numbers": "Site plan: circled numbers 1-13 on facilities + numbered schedule (Khmer + English) in a legend viewport at 1:600; room numbers 1-8 in circles on the production sheet with a schedule below",
-  "tag_height_rule": {
-   "rule": "tag text height = sheet scale x 1.5 (e.g. 1:400 -> 600); dimstyle '1-<scale>' (dimtxt 1.5 x dimscale)",
-   "source": "user 2026-12-10",
-   "status": "APPROVED"
-  }
- },
- "sheets": {
-  "paper": "ISO full bleed A3 (420 x 297)",
-  "plotter": "DWG To PDF.pc3",
-  "plot_style": "none (colour plot)",
-  "layout_names": [
-   "1",
-   "2",
-   "3",
-   "4"
-  ],
-  "title_block": {
-   "sein": "SHEET (paper space)",
-   "hkmeitai": "TITLE_2 (paper space)",
-   "kniteracy": "SHEET (same block as Sein)"
-  },
-  "main_viewport_paper_mm": {
-   "width": 388,
-   "height": 238,
-   "centre": [
-    241,
-    174
-   ]
-  },
-  "legend_viewport": "second, small viewport below the main one at a larger scale (1:300-1:600) showing a legend drawn in model space",
-  "scales": {
-   "site": [
-    650,
-    700,
-    900
-   ],
-   "production": [
-    300,
-    500,
-    550
-   ],
-   "office": [
-    200
-   ],
-   "wwtp_flow_chart": [
-    200
-   ]
-  },
-  "status": "SOURCE",
-  "legend_viewport_kniteracy": {
-   "site": "1:600, paper 137x64 at (394,87)",
-   "production": "1:260, paper 429x28 (full width strip) / 242x27"
-  },
-  "set_structure": {
-   "01": "Overall site plan + location map (satellite image) + QR code 'Scan for location' + north arrow + numbered facility schedule (1/650-1/700)",
-   "02": "Production building A: layout, evacuation and safety symbols, grid dimensions, room schedule + safety legend (1/300)",
-   "03": "Production building B: same as 02 (1/300)",
-   "04": "Flow chart of waste water treatment (capacity in title, e.g. 35 m3/day), tanks in section with numbered steps (1/200)",
-   "title_block_fields": "company name (Khmer + English), drawing title (Khmer), drawn/checked by + dates, scale, unit mm, paper A3, sheet number, address line",
-   "status": "SOURCE (Kniteracy R04, Sein R01)"
-  },
-  "production_layout_rule": {
-   "rule": "layout '2' of the library: main viewport zoomed to the production building, scale chosen from 1/100,1/125,1/150,1/200,1/250,1/300,1/400,1/500 (largest that fits above the legend strip); notes in paper space inside the left legend frame; grid on layer DEFPOINTS (not plotted), entity colour light grey ACI 9, DASHDOT (user rule, reconfirmed 2026-12-15)",
-   "source": "user 2026-12-10",
-   "status": "APPROVED"
-  }
- },
- "insertion_rules": {
-  "far_base_blocks": "Many library blocks keep their geometry far from the base point (column1, Slidding door5, motor, fggh ...). To place one centred on a target point: insert = target - R(rotation) * S * geom_centre, where geom_centre comes from block_geometry() in ENGINE/house_style/profile.py.",
-  "byblock_colour": "Most blocks are drawn in colour ByBlock: set the INSERT colour (or leave ByLayer) deliberately.",
-  "symbol_scaling": "Symbols are scaled per sheet scale by eye in the source drawings (e.g. Exit 2.328 at 1:500, 0.965 at 1:200). Generators should use a paper-size target (mm on paper) x scale.",
-  "status": "INFERRED"
- },
- "open_questions": [],
- "decisions": [
-  {
-   "id": "HS-04",
-   "question": "Redraw depth for a client PDF",
-   "answer": "Full redraw: walls, columns, doors and all content redrawn in house style (Sein Together method). The client PDF is only a tracing underlay on its own layer and is removed before issue.",
-   "status": "APPROVED",
-   "date": "2026-12-10",
-   "source": "user, chat"
-  },
-  {
-   "id": "HS-01",
-   "question": "Wall thicknesses",
-   "answer": "Boundary (perimeter) walls 200 mm on all sides, long sides included. Offices and rooms inside the factory 100 mm.",
-   "status": "APPROVED",
-   "date": "2026-12-10",
-   "source": "user, chat",
-   "register_refs": [
-    "A-020",
-    "A-062"
-   ]
-  }
- ],
- "assumptions": [
-  {
-   "id": "HS-02",
-   "topic": "Block roles",
-   "value": "Use the roles in this file (from catalogues + plotted legends)",
-   "status": "INFERRED",
-   "note": "User: 'Do not ask me to verify, just learn.'"
-  },
-  {
-   "id": "HS-03",
-   "topic": "Clean renamed library",
-   "value": "Not built; copy blocks by name from the reference DWGs",
-   "status": "DEFAULT"
-  },
-  {
-   "id": "HS-05",
-   "topic": "Khmer fonts",
-   "value": "Keep Limon S1 L (body) / Limon R1 L (titles) - used in both Sein and Kniteracy",
-   "status": "SOURCE"
-  }
- ],
- "library_sources": {
-  "Name Production in Factory.dwg": {
-   "use": "BASE drawing copy for new production sheets: area tags (MTEXT Khmer Limon S1 L + English), blocks steel, Rolling door (3440 x 180), window, Door, arrow (points local -Y), Exit, LE, Alarm, sign 13, kkuk, A$C41437C33, A$C30A24CF6, Smoke, Sewing line (23818 x 2600), SHEET title block, dimstyles 1-100..1-500, layouts 1/2/3"
-  },
-  "Factory Block.dwg": {
-   "use": "Full-set exit arrangement; equipment blocks (Sewing line 22372, Iron, PACK01/02, Knit 01, tyhjy ...)"
-  }
- },
- "plotted_pdf_reading": {
-  "status": "SOURCE (measured on Kniteracy R04 PDF, plotted by pdfplot16.hdi from our DWG)",
-  "skill": ".claude/skills/pdf-to-house-dwg",
-  "plot_scale_mm_per_pt_1_300": 105.83,
-  "wall_hatch_diagonal_pt": {
-   "200": 2.67,
-   "100": 1.33
-  },
-  "colours_rgb": {
-   "wall_and_detail": [
-    0,
-    0,
-    0
-   ],
-   "evac_path_and_zone": [
-    0.97,
-    0.84,
-    0.19
-   ],
-   "arrow_fill": [
-    0.35,
-    0.73,
-    0.28
-   ],
-   "arrow_outline": [
-    0.5,
-    1.0,
-    0.87
-   ],
-   "smoke_detector": [
-    0.8,
-    0.41,
-    0.16
-   ],
-   "fire_hose_reel_coil": [
-    0.5,
-    0.5,
-    0.5
-   ],
-   "emergency_light": [
-    1.0,
-    0.5,
-    0.0
-   ],
-   "red_extinguisher_alarm_reel_frame": [
-    [
-     1,
-     0,
-     0
+  "safety_symbols": {
+    "exit_sign": {
+      "block": "Exit",
+      "definition_mm": [
+        1710,
+        539
+      ],
+      "placed_scale_1_500": 2.328,
+      "role_status": "INFERRED",
+      "placed_scale_1_300": 1.914
+    },
+    "emergency_light": {
+      "block": "*U385",
+      "dynamic": true,
+      "look": "orange: two lamps + box",
+      "placed_mm": [
+        904,
+        935
+      ],
+      "role_status": "INFERRED",
+      "legend_block": "LE (orange twin-lamp, used in the paper-space legend)"
+    },
+    "fire_extinguisher": {
+      "block": "A$C41437C33",
+      "placed_mm": [
+        696,
+        1226
+      ],
+      "role_status": "INFERRED"
+    },
+    "alarm_button": {
+      "block": "Alarm",
+      "placed_mm": [
+        479,
+        1061
+      ],
+      "role_status": "INFERRED",
+      "placed_scale_1_300": 0.535
+    },
+    "first_aid": {
+      "block": "sign 13",
+      "placed_scale": 6.242,
+      "role_status": "INFERRED",
+      "placed_scale_1_300": [
+        4.228,
+        4.575
+      ]
+    },
+    "smoke_detector": {
+      "block": "Smoke",
+      "role_status": "INFERRED",
+      "placed_scale_1_300": 1.02
+    },
+    "electrical_main_switch": {
+      "block": "A$C30A24CF6",
+      "insert_layer": "EVAC 1",
+      "role_status": "INFERRED"
+    },
+    "evacuation_arrow": {
+      "blocks": [
+        "*U506",
+        "*U502"
+      ],
+      "dynamic": true,
+      "look": "green arrow",
+      "placed_scale": 0.902,
+      "role_status": "INFERRED",
+      "kniteracy_blocks": {
+        "*U674": "up (681x1312)",
+        "*U710": "down",
+        "*U386": "right (1312x681)",
+        "placed_scale": 0.948
+      }
+    },
+    "assembly_point": {
+      "block": "hom",
+      "role_status": "INFERRED"
+    },
+    "note": "Anonymous names (*U..., A$C...) are dynamic or copy-pasted blocks. Generators should copy them by name from the style master; a renamed, curated library is an open item.",
+    "status": "SOURCE",
+    "fire_hose_reel": {
+      "block": "kkuk",
+      "definition_mm": [
+        2460,
+        2609
+      ],
+      "placed_scale": 0.38,
+      "look": "red reel in a cabinet",
+      "legend": "Fire hose reel",
+      "role_status": "INFERRED"
+    },
+    "exit_cluster": {
+      "rule": "At every exit door, on the inside face of the wall beside the opening: emergency light (*U385) + manual alarm (Alarm) + fire extinguisher (A$C41437C33) side by side; a fire hose reel (kkuk) on the wall near main exits; Exit sign (Exit) outside the opening; evacuation arrows along aisles towards the exit; smoke detectors (Smoke) on a grid over every zone; electrical switch symbol (A$C30A24CF6) at each panel; first aid (sign 13) per zone.",
+      "assembly_area": "hom placed outside the building near exits, labelled 'Assembly area'",
+      "status": "SOURCE (Kniteracy sheets 02-03)"
+    },
+    "legend_order_kniteracy": [
+      "Electrical switch",
+      "Fire extinguisher",
+      "Emergency alarm",
+      "Smoke detector",
+      "First aid kit",
+      "Evacuate direction",
+      "Emergency light",
+      "Fire hose reel",
+      "Assembly area"
     ],
-    [
-     0.9,
-     0,
-     0
-    ]
-   ],
-   "electrical_switch": [
-    0.87,
-    0.87,
-    0.0
-   ],
-   "first_aid": [
-    0.0,
-    1.0,
-    0.0
-   ],
-   "exit_sign": [
-    0.0,
-    0.87,
-    0.43
-   ],
-   "assembly_area": [
-    0.18,
-    0.72,
-    0.0
-   ]
+    "evacuation_path": {
+      "drawing": "path = TWO yellow edge lines at +/- width/2 with the green 'arrow' blocks on the centre line pointing to the nearest exit; NO dashed centre line",
+      "line_props": {
+        "layer": "0",
+        "color": 40,
+        "true_color": "0xF8D731",
+        "lineweight": 13,
+        "entities": "LINE / LWPOLYLINE / ARC"
+      },
+      "width_mm": {
+        "main": 2000,
+        "secondary": 1200,
+        "note": "Kniteracy main aisle 2000 (SOURCE, measured); secondary 1200 INFERRED"
+      },
+      "rules": [
+        "lines clipped to the building interior; open at the exit door (HK Meitai: the two lines start at the door jambs)",
+        "junctions/corners merge (union of corridor rectangles)",
+        "cut where they pass internal partitions (doors stay open)",
+        "production-zone outlines (same yellow, rounded) form the path edge where they abut an aisle"
+      ],
+      "source": "Kniteracy DWG (measured) + HK Meitai PDF + Sein PDF; user instruction 2026-12-10 'evacuation path ... is a path with width and yellow'",
+      "status": "SOURCE"
+    },
+    "exit_full_set": {
+      "source_block": "INPUT/BLOCKS/Factory Block.dwg : 'Full-set' (user's own arrangement, real size mm)",
+      "frame": "block local: wall centre line x=-1385 (200 wall), door centre y=0, +X into the building",
+      "layout": "from one jamb outward: fire alarm, fire extinguisher, electrical switch; from the other jamb: emergency light, first aid kit; Exit sign OUTSIDE centred on the opening, parallel to the wall (rot 90 on vertical walls); fire hose reel (kkuk) outside beside the Exit sign",
+      "placement": "symbols tight to the inner wall face (wall/2 + 50 + half symbol); upright (rot 0); the longer side faces the building middle; overlaps pushed apart with 50 mm gaps",
+      "children": [
+        {
+          "role": "fire_hose_reel",
+          "source_block": "kkuk",
+          "block": "kkuk",
+          "along": -2748.1,
+          "depth": -651.6,
+          "size_w": 934.5,
+          "size_h": 991.1,
+          "rotation": 0,
+          "mirror_x": false,
+          "mirror_y": false,
+          "layer": "0"
+        },
+        {
+          "role": "fire_extinguisher",
+          "source_block": "A$C41437C33",
+          "block": "A$C41437C33",
+          "along": 3231.5,
+          "depth": 684.7,
+          "size_w": 1169.1,
+          "size_h": 664.2,
+          "rotation": 90.0,
+          "mirror_x": true,
+          "mirror_y": false,
+          "layer": "0"
+        },
+        {
+          "role": "electrical_switch",
+          "source_block": "A$C30A24CF6",
+          "block": "A$C30A24CF6",
+          "along": 4236.5,
+          "depth": 843.4,
+          "size_w": 1019.6,
+          "size_h": 805.1,
+          "rotation": 0,
+          "mirror_x": false,
+          "mirror_y": false,
+          "layer": "EVAC 1"
+        },
+        {
+          "role": "exit_sign",
+          "source_block": "Exit",
+          "block": "Exit",
+          "along": 31.9,
+          "depth": -602.0,
+          "size_w": 1031.5,
+          "size_h": 3272.5,
+          "rotation": 90.0,
+          "mirror_x": false,
+          "mirror_y": false,
+          "layer": "0"
+        },
+        {
+          "role": "arrow",
+          "source_block": "*U14",
+          "block": "arrow",
+          "along": -3.9,
+          "depth": 2723.4,
+          "size_w": 1244.3,
+          "size_h": 645.3,
+          "rotation": 270.0,
+          "mirror_x": false,
+          "mirror_y": false,
+          "layer": "0"
+        },
+        {
+          "role": "first_aid",
+          "source_block": "sign 13",
+          "block": "sign 13",
+          "along": -2986.5,
+          "depth": 758.0,
+          "size_w": 771.1,
+          "size_h": 771.1,
+          "rotation": 90.0,
+          "mirror_x": false,
+          "mirror_y": false,
+          "layer": "0"
+        },
+        {
+          "role": "fire_alarm",
+          "source_block": "Alarm",
+          "block": "Alarm",
+          "along": 2212.5,
+          "depth": 798.0,
+          "size_w": 355.7,
+          "size_h": 788.5,
+          "rotation": 0,
+          "mirror_x": false,
+          "mirror_y": false,
+          "layer": "0"
+        },
+        {
+          "role": "emergency_light",
+          "source_block": "*U17",
+          "block": "LE",
+          "along": -2227.3,
+          "depth": 559.8,
+          "size_w": 783.5,
+          "size_h": 757.4,
+          "rotation": 270.0,
+          "mirror_x": false,
+          "mirror_y": false,
+          "layer": "0"
+        }
+      ],
+      "blocks_in_name_production_library": {
+        "light": "LE (Full-set uses anonymous *U17)",
+        "arrow": "arrow (Full-set *U14, skipped - network arrows used)"
+      },
+      "status": "SOURCE"
+    }
   },
-  "symbol_sizes_mm_at_1_300": {
-   "fire_extinguisher": [
-    914,
-    317
-   ],
-   "fire_alarm": [
-    350,
-    622
-   ],
-   "fire_hose_reel": [
-    950,
-    950
-   ],
-   "emergency_light": [
-    700,
-    700
-   ],
-   "electrical_switch": [
-    900,
-    710
-   ],
-   "smoke_detector": [
-    260,
-    260
-   ]
+  "equipment_and_site": {
+    "sewing_station": {
+      "block": "fggh"
+    },
+    "sewing_line_30": {
+      "block": "Sewing line"
+    },
+    "worker": {
+      "block": "Human"
+    },
+    "office_chair": {
+      "block": "uikji"
+    },
+    "chair": {
+      "block": "yiu8i"
+    },
+    "wc": {
+      "block": "inodoro"
+    },
+    "wash_basin": {
+      "block": "urinal"
+    },
+    "fabric_pallet": {
+      "block": "Fabric"
+    },
+    "motorcycle_parking": {
+      "block": "motor",
+      "insert_layer": "02-Wall"
+    },
+    "car": {
+      "block": "00-GENERAL PLAN$0$4CW45YV5Y"
+    },
+    "hedge": {
+      "block": "A$C376C6B8F"
+    },
+    "palm_tree": {
+      "block": "A$C5A6D40E5"
+    },
+    "slope_arrow": {
+      "block": "xcc"
+    },
+    "role_status": "INFERRED",
+    "knitting_machine": {
+      "block": "Knitting Machine",
+      "size_mm": [
+        979,
+        2513
+      ]
+    },
+    "sewing_station_v2": {
+      "block": "Sewing4",
+      "size_mm": [
+        1012,
+        1050
+      ]
+    },
+    "ironing_station": {
+      "block": "tyhjy",
+      "size_mm": [
+        1233,
+        2040
+      ]
+    },
+    "air_compressor": {
+      "block": "AIR COMPRESSOR TOP",
+      "size_mm": [
+        1322,
+        449
+      ]
+    },
+    "boiler": {
+      "block": "hjjk",
+      "size_mm": [
+        2221,
+        3280
+      ]
+    },
+    "tree": {
+      "block": "uuk",
+      "size_mm": [
+        4330,
+        4379
+      ],
+      "placed_scale": 0.473
+    },
+    "sofa_set": {
+      "block": "Sofaq"
+    },
+    "worker_count_note": "Human blocks placed at every workstation (338 in Building A)"
   },
-  "khmer_fonts_in_pdf": [
-   "LimonS1L",
-   "LimonR1L",
-   "LmnTTFantBig"
+  "roof_site_plan": {
+    "hatch": {
+      "pattern": "PLASTI",
+      "scale": 6000,
+      "layer": "0"
+    },
+    "hk_variant": {
+      "pattern": "PLASTI",
+      "scale": 5000,
+      "layer": "CBC-TOLE"
+    },
+    "boundary_fence_hatch": {
+      "pattern": "AR-B816",
+      "scale": 14,
+      "layer": "0",
+      "role_status": "INFERRED"
+    },
+    "status": "SOURCE",
+    "kniteracy": {
+      "pattern": "PLASTI",
+      "scale": 6000,
+      "angle_deg": 90,
+      "layer": "0",
+      "color": 175,
+      "boundary": "site boundary drawn red (SOLID hatch/02-Wall colour 1) closed polyline",
+      "status": "SOURCE"
+    }
+  },
+  "annotation": {
+    "bilingual_label": "one MTEXT, Khmer first then English: {\\fLimon S1 L|...;<limon text>}{\\fTimes New Roman|...;<english>} on layer EVAC 1, centred (\\pxqc)",
+    "khmer_font": "Limon S1 L (body), Limon R1 L (titles) - legacy ASCII-mapped fonts, not Unicode",
+    "latin_font": "Times New Roman (labels), Arial (some)",
+    "model_text_height_mm": {
+      "1:200": 400,
+      "1:500": 800,
+      "1:550": 1000,
+      "1:700": 1200,
+      "1:900": 1600,
+      "1:300": [
+        500,
+        600
+      ],
+      "1:650": [
+        1300,
+        1400
+      ]
+    },
+    "rule_of_thumb": "label height on paper ~1.6-2.0 mm; model height = paper height x scale",
+    "dimstyles": {
+      "1-200": {
+        "dimscale": 200
+      },
+      "1-450": {
+        "dimscale": 900,
+        "dimtxt": 0.9,
+        "dimblk": "_Oblique"
+      },
+      "1-500": {
+        "dimscale": 1000
+      },
+      "1-300": {
+        "dimscale": 600,
+        "dimtxt": 1.0,
+        "dimasz": 0.7,
+        "dimblk": "_Oblique",
+        "dimexo": 3.0,
+        "dimgap": 0.3,
+        "dimtad": 1,
+        "dimdec": 0
+      }
+    },
+    "dimstyle_note": "Dimstyle names do not match their DIMSCALE (1-450 uses 900, 1-500 uses 1000). Pick by measured text size, not by name. Kniteracy 1-300 uses DIMSCALE 600 (same 2x pattern).",
+    "zone_outline": {
+      "layer": "01-Wall",
+      "color": 2,
+      "note": "production zones drawn as yellow rectangles",
+      "kniteracy": "yellow (colour 2) closed polylines with filleted (rounded) corners around each production zone"
+    },
+    "status": "SOURCE",
+    "grid_dimensions": "One chained dimension string per side along the column grid (e.g. 11 x 5000 + 7 x 5500) plus an overall dimension below it (93500), vertical string on the right (8 x 5000 + 6000 = 46000).",
+    "facility_numbers": "Site plan: circled numbers 1-13 on facilities + numbered schedule (Khmer + English) in a legend viewport at 1:600; room numbers 1-8 in circles on the production sheet with a schedule below",
+    "tag_height_rule": {
+      "rule": "tag text height = sheet scale x 1.5 (e.g. 1:400 -> 600); dimstyle '1-<scale>' (dimtxt 1.5 x dimscale)",
+      "source": "user 2026-12-10",
+      "status": "APPROVED"
+    }
+  },
+  "sheets": {
+    "paper": "ISO full bleed A3 (420 x 297)",
+    "plotter": "DWG To PDF.pc3",
+    "plot_style": "none (colour plot)",
+    "layout_names": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "title_block": {
+      "sein": "SHEET (paper space)",
+      "hkmeitai": "TITLE_2 (paper space)",
+      "kniteracy": "SHEET (same block as Sein)"
+    },
+    "main_viewport_paper_mm": {
+      "width": 388,
+      "height": 238,
+      "centre": [
+        241,
+        174
+      ]
+    },
+    "legend_viewport": "second, small viewport below the main one at a larger scale (1:300-1:600) showing a legend drawn in model space",
+    "scales": {
+      "site": [
+        650,
+        700,
+        900
+      ],
+      "production": [
+        300,
+        500,
+        550
+      ],
+      "office": [
+        200
+      ],
+      "wwtp_flow_chart": [
+        200
+      ]
+    },
+    "status": "SOURCE",
+    "legend_viewport_kniteracy": {
+      "site": "1:600, paper 137x64 at (394,87)",
+      "production": "1:260, paper 429x28 (full width strip) / 242x27"
+    },
+    "set_structure": {
+      "01": "Overall site plan + location map (satellite image) + QR code 'Scan for location' + north arrow + numbered facility schedule (1/650-1/700)",
+      "02": "Production building A: layout, evacuation and safety symbols, grid dimensions, room schedule + safety legend (1/300)",
+      "03": "Production building B: same as 02 (1/300)",
+      "04": "Flow chart of waste water treatment (capacity in title, e.g. 35 m3/day), tanks in section with numbered steps (1/200)",
+      "title_block_fields": "company name (Khmer + English), drawing title (Khmer), drawn/checked by + dates, scale, unit mm, paper A3, sheet number, address line",
+      "status": "SOURCE (Kniteracy R04, Sein R01)"
+    },
+    "production_layout_rule": {
+      "rule": "layout '2' of the library: main viewport zoomed to the production building, scale chosen from 1/100,1/125,1/150,1/200,1/250,1/300,1/400,1/500 (largest that fits above the legend strip); notes in paper space inside the left legend frame; grid on layer DEFPOINTS (not plotted), entity colour light grey ACI 9, DASHDOT (user rule, reconfirmed 2026-12-15)",
+      "source": "user 2026-12-10",
+      "status": "APPROVED"
+    }
+  },
+  "insertion_rules": {
+    "far_base_blocks": "Many library blocks keep their geometry far from the base point (column1, Slidding door5, motor, fggh ...). To place one centred on a target point: insert = target - R(rotation) * S * geom_centre, where geom_centre comes from block_geometry() in ENGINE/house_style/profile.py.",
+    "byblock_colour": "Most blocks are drawn in colour ByBlock: set the INSERT colour (or leave ByLayer) deliberately.",
+    "symbol_scaling": "Symbols are scaled per sheet scale by eye in the source drawings (e.g. Exit 2.328 at 1:500, 0.965 at 1:200). Generators should use a paper-size target (mm on paper) x scale.",
+    "status": "INFERRED"
+  },
+  "open_questions": [],
+  "decisions": [
+    {
+      "id": "HS-04",
+      "question": "Redraw depth for a client PDF",
+      "answer": "Full redraw: walls, columns, doors and all content redrawn in house style (Sein Together method). The client PDF is only a tracing underlay on its own layer and is removed before issue.",
+      "status": "APPROVED",
+      "date": "2026-12-10",
+      "source": "user, chat"
+    },
+    {
+      "id": "HS-01",
+      "question": "Wall thicknesses",
+      "answer": "Boundary (perimeter) walls 200 mm on all sides, long sides included. Offices and rooms inside the factory 100 mm.",
+      "status": "APPROVED",
+      "date": "2026-12-10",
+      "source": "user, chat",
+      "register_refs": [
+        "A-020",
+        "A-062"
+      ]
+    }
   ],
-  "note": "Kniteracy sheet 03 plots every entity twice (632k paths) - de-duplicate."
- },
- "user_rules_2026_12_15": {
-  "symbol_lineweight": "Safety symbols plot hairline: insert layer EVAC 1 and the layers inside the symbol blocks lineweight 0.00 mm (Builder.thin_symbol_layers). APPROVED (user).",
-  "wall_hatch_lineweight": "Boundary wall hatch has no line weight: hatch entity lineweight 0, layer 1.wall lineweight 0. APPROVED (user).",
-  "window_orientation": "Library 'window' sash (local -Y half) faces OUT: flush with the outside face of the wall. APPROVED (user).",
-  "legend": "Safety legend = user's note asset DATA/house_style/assets/safety_legend_note.dxf (header សម្គាល់ in Limon R1 L, Khmer Limon S1 L 600, English Times 500), shown in its own layout viewport at scale = text height / 2 (600 -> 1:300; 800 -> 1:400). No English NOTES block on the sheet. APPROVED (user).",
-  "title_block": "Company line (Limon R1) = factory type + Khmer company name from the client registration form; English name below; address (Limon S1) from the client document, centred in its row; drawing title centred in its cell; measured-by and drawn-by rows = ធួនធីដាវ (Limon S1 'FYnFIdav'). APPROVED (user).",
-  "symbol_overlap": "No symbol on top of another: exit-set symbols slide along the wall past fire cabinets, crossing fire lines and the Exit sign (outside hose reel 150 clear). APPROVED (user).",
-  "upper_floor_stairs": "Upper-floor stair exits: Exit sign at the stair; the other symbols in one column on the nearest outer wall just past the stair front. APPROVED (user).",
-  "one_file": "All sheets of a project = layouts 01-SITE, 02-1F, 03-2F ... of ONE DWG + one multi-page PDF; no revision copies (_R01 ...). ENGINE/client_redraw/combine.py. APPROVED (user).",
-  "land_boundary": "Land boundary from the park master plan (INPUT/PDF 平面规划图): our building = the one matching address letter / floors / area / outline; similarity fit on its corners; plot lines, road width dimension and survey-coordinate north transformed into the model. APPROVED (user: 'one of that to be ours').",
-  "grid": "Grid lines, bubbles and letters on DEFPOINTS (never plotted), as the user said from the beginning; entity colour light grey ACI 9, lines DASHDOT (entity ltscale 300) so they are easy to see on screen. CORRECTION 2026-12-15: an earlier note moved the grid to a plotted GRID layer - wrong.",
-  "site_template_conventions": "Copy the HK Meitai site plan: roads as two edge lines ending in an open arrow head toward where the road goes + 'ឆ្ពោះទៅ...' label past the tip, road name in the band; land boundary red double line lw 0.30 no fill; add garden (GRASS green) and trees (block uuk). Main viewport fits the whole park (sheet.fit park); grid on DEFPOINTS."
- }
+  "assumptions": [
+    {
+      "id": "HS-02",
+      "topic": "Block roles",
+      "value": "Use the roles in this file (from catalogues + plotted legends)",
+      "status": "INFERRED",
+      "note": "User: 'Do not ask me to verify, just learn.'"
+    },
+    {
+      "id": "HS-03",
+      "topic": "Clean renamed library",
+      "value": "Not built; copy blocks by name from the reference DWGs",
+      "status": "DEFAULT"
+    },
+    {
+      "id": "HS-05",
+      "topic": "Khmer fonts",
+      "value": "Keep Limon S1 L (body) / Limon R1 L (titles) - used in both Sein and Kniteracy",
+      "status": "SOURCE"
+    }
+  ],
+  "library_sources": {
+    "Name Production in Factory.dwg": {
+      "use": "BASE drawing copy for new production sheets: area tags (MTEXT Khmer Limon S1 L + English), blocks steel, Rolling door (3440 x 180), window, Door, arrow (points local -Y), Exit, LE, Alarm, sign 13, kkuk, A$C41437C33, A$C30A24CF6, Smoke, Sewing line (23818 x 2600), SHEET title block, dimstyles 1-100..1-500, layouts 1/2/3"
+    },
+    "Factory Block.dwg": {
+      "use": "Full-set exit arrangement; equipment blocks (Sewing line 22372, Iron, PACK01/02, Knit 01, tyhjy ...)"
+    }
+  },
+  "plotted_pdf_reading": {
+    "status": "SOURCE (measured on Kniteracy R04 PDF, plotted by pdfplot16.hdi from our DWG)",
+    "skill": ".claude/skills/pdf-to-house-dwg",
+    "plot_scale_mm_per_pt_1_300": 105.83,
+    "wall_hatch_diagonal_pt": {
+      "200": 2.67,
+      "100": 1.33
+    },
+    "colours_rgb": {
+      "wall_and_detail": [
+        0,
+        0,
+        0
+      ],
+      "evac_path_and_zone": [
+        0.97,
+        0.84,
+        0.19
+      ],
+      "arrow_fill": [
+        0.35,
+        0.73,
+        0.28
+      ],
+      "arrow_outline": [
+        0.5,
+        1.0,
+        0.87
+      ],
+      "smoke_detector": [
+        0.8,
+        0.41,
+        0.16
+      ],
+      "fire_hose_reel_coil": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "emergency_light": [
+        1.0,
+        0.5,
+        0.0
+      ],
+      "red_extinguisher_alarm_reel_frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0.9,
+          0,
+          0
+        ]
+      ],
+      "electrical_switch": [
+        0.87,
+        0.87,
+        0.0
+      ],
+      "first_aid": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "exit_sign": [
+        0.0,
+        0.87,
+        0.43
+      ],
+      "assembly_area": [
+        0.18,
+        0.72,
+        0.0
+      ]
+    },
+    "symbol_sizes_mm_at_1_300": {
+      "fire_extinguisher": [
+        914,
+        317
+      ],
+      "fire_alarm": [
+        350,
+        622
+      ],
+      "fire_hose_reel": [
+        950,
+        950
+      ],
+      "emergency_light": [
+        700,
+        700
+      ],
+      "electrical_switch": [
+        900,
+        710
+      ],
+      "smoke_detector": [
+        260,
+        260
+      ]
+    },
+    "khmer_fonts_in_pdf": [
+      "LimonS1L",
+      "LimonR1L",
+      "LmnTTFantBig"
+    ],
+    "note": "Kniteracy sheet 03 plots every entity twice (632k paths) - de-duplicate."
+  },
+  "user_rules_2026_12_15": {
+    "symbol_lineweight": "Safety symbols plot hairline: insert layer EVAC 1 and the layers inside the symbol blocks lineweight 0.00 mm (Builder.thin_symbol_layers). APPROVED (user).",
+    "wall_hatch_lineweight": "Boundary wall hatch has no line weight: hatch entity lineweight 0, layer 1.wall lineweight 0. APPROVED (user).",
+    "window_orientation": "Library 'window' sash (local -Y half) faces OUT: flush with the outside face of the wall. APPROVED (user).",
+    "legend": "Safety legend = user's note asset DATA/house_style/assets/safety_legend_note.dxf (header សម្គាល់ in Limon R1 L, Khmer Limon S1 L 600, English Times 500), shown in its own layout viewport at scale = text height / 2 (600 -> 1:300; 800 -> 1:400). No English NOTES block on the sheet. APPROVED (user).",
+    "title_block": "Company line (Limon R1) = factory type + Khmer company name from the client registration form; English name below; address (Limon S1) from the client document, centred in its row; drawing title centred in its cell; measured-by and drawn-by rows = ធួនធីដាវ (Limon S1 'FYnFIdav'). APPROVED (user).",
+    "symbol_overlap": "No symbol on top of another: exit-set symbols slide along the wall past fire cabinets, crossing fire lines and the Exit sign (outside hose reel 150 clear). APPROVED (user).",
+    "upper_floor_stairs": "Upper-floor stair exits: Exit sign at the stair; the other symbols in one column on the nearest outer wall just past the stair front. APPROVED (user).",
+    "one_file": "All sheets of a project = layouts 01-SITE, 02-1F, 03-2F ... of ONE DWG + one multi-page PDF; no revision copies (_R01 ...). ENGINE/client_redraw/combine.py. APPROVED (user).",
+    "land_boundary": "Land boundary from the park master plan (INPUT/PDF 平面规划图): our building = the one matching address letter / floors / area / outline; similarity fit on its corners; plot lines, road width dimension and survey-coordinate north transformed into the model. APPROVED (user: 'one of that to be ours').",
+    "grid": "Grid lines, bubbles and letters on DEFPOINTS (never plotted), as the user said from the beginning; entity colour light grey ACI 9, lines DASHDOT (entity ltscale 300) so they are easy to see on screen. CORRECTION 2026-12-15: an earlier note moved the grid to a plotted GRID layer - wrong.",
+    "site_template_conventions": "Copy the HK Meitai site plan: roads as two edge lines ending in an open arrow head toward where the road goes + 'ឆ្ពោះទៅ...' label past the tip, road name in the band; land boundary red double line lw 0.30 no fill; add garden (GRASS green) and trees (block uuk). Main viewport fits the whole park (sheet.fit park); grid on DEFPOINTS."
+  },
+  "factory_template": {
+    "status": "SOURCE (measured 2026-12-21); block roles INFERRED where noted",
+    "files": {
+      "template": "INPUT/BLOCKS/FACTORY TEMPLATE.dwg",
+      "blocks": "INPUT/BLOCKS/Blocks.dwg",
+      "pallet_rack": "INPUT/BLOCKS/Pallet Rack.dwg",
+      "doc": "KNOWLEDGE/FACTORY_TEMPLATE.md"
+    },
+    "flows": {
+      "production": [
+        "outline_and_grid",
+        "doors_by_type",
+        "offices_rooms_blocks",
+        "production_areas_on_column_lines",
+        "evacuation_door_to_door",
+        "layout_1_100_to_1_550_else_split",
+        "emergency_symbols_per_sketch",
+        "equipment_blocks_and_yellow_outlines",
+        "bilingual_tags",
+        "notes_name_address_from_ministry_pdf",
+        "drawing_check"
+      ],
+      "site": [
+        "boundary_from_google_map",
+        "read_map_features",
+        "road_to_national_road",
+        "sidewalk_trim_at_entrance",
+        "buildings_per_sketch",
+        "roof_hatch",
+        "utilities_waste_parking_garden_trees",
+        "number_tags",
+        "site_layout_with_map_and_qr_space",
+        "facility_schedule_view",
+        "qr_code",
+        "north_and_location_crop"
+      ]
+    },
+    "wall_types": {
+      "W1": {
+        "thickness": 200,
+        "hatch": "ANSI31 scale 1000",
+        "window": "in-wall sliding, 3 lines, 2 sashes ~1910",
+        "layer": "02-Wall"
+      },
+      "W2": {
+        "thickness": 200,
+        "panel": "louvre 3943 x 400, ACI 55 slats",
+        "status": "INFERRED"
+      },
+      "W3": {
+        "thickness": 200,
+        "window_block": "$TCHSYS$WIN2D",
+        "window_size": [
+          3600,
+          200
+        ],
+        "color": 175
+      }
+    },
+    "steel_column_block": "សសរដែក",
+    "symbol_key": {
+      "rectangle": "Alarm",
+      "circle": "A$C41437C33 (extinguisher)",
+      "concentric_circles": "kkuk (hose reel)",
+      "plus": "sign 13 (first aid)",
+      "triangle": "A$C30A24CF6 (INFERRED emergency light)"
+    },
+    "evac_arrow_block": "Arrow2",
+    "exit_doors_mm": {
+      "Exit Door - Swing A": [
+        1200,
+        2100
+      ],
+      "Exit Door - Swing B": [
+        1800,
+        2100
+      ],
+      "Exit Door - Swing C": [
+        3000,
+        2400
+      ],
+      "Exit Door - Sliding One Side A": [
+        3000,
+        3000
+      ],
+      "Exit Door - Sliding One Side B": [
+        4000,
+        4000
+      ],
+      "Exit Door - Sliding One Side C": [
+        5000,
+        4500
+      ],
+      "Exit Door - Sliding Both Sides A": [
+        4000,
+        4000
+      ],
+      "Exit Door - Sliding Both Sides B": [
+        5000,
+        4500
+      ],
+      "Exit Door - Sliding Both Sides C": [
+        6000,
+        4500
+      ],
+      "Exit Door - Rolling A": [
+        3000,
+        3000
+      ],
+      "Exit Door - Rolling B": [
+        4000,
+        4500
+      ],
+      "Exit Door - Rolling C": [
+        4000,
+        4000
+      ]
+    },
+    "gates": [
+      "Main Gate A - Cantilever Sliding",
+      "Main Gate B - Double Swing",
+      "Main Gate C - Retractable Guard House"
+    ],
+    "utilities": [
+      "Air Compressor A - Skid Station",
+      "Air Compressor B - Separate Units",
+      "Boiler A - Solid Fuel",
+      "Boiler B - Gas or Oil"
+    ],
+    "room_rules": {
+      "door_from_corner": [
+        200,
+        250
+      ],
+      "toilet_room_clear": [
+        2000,
+        1250
+      ],
+      "toilet_stall": [
+        1200,
+        2000
+      ]
+    },
+    "label_styles": {
+      "LABEL_KH": "Limon S1.ttf h640",
+      "LABEL_EN": "arial.ttf h400"
+    },
+    "production_sheet_scale_range": [
+      "1:100",
+      "1:550"
+    ],
+    "lang_lang_example": {
+      "grid_x": "18@7500=135000",
+      "grid_y": "8@6500=52000",
+      "site_schedule": [
+        "Security post",
+        "Generator room",
+        "Dormitory",
+        "Worker Canteen",
+        "Motor Parking",
+        "Domestic waste",
+        "Car Parking",
+        "Hazardous waste",
+        "Non-Hazardous waste",
+        "Main electrical room",
+        "Air compressor",
+        "Firewood stock",
+        "EDC"
+      ]
+    },
+    "pitfalls": [
+      "header INSUNITS 6 but geometry in mm",
+      "dynamic blocks appear as *U## in DXF"
+    ]
+  }
 }

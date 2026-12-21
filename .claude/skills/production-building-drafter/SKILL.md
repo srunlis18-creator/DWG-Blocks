@@ -17,3 +17,10 @@ House rules:
 - Window block with its frame on the inner side.
 - Yellow evacuation paths with width.
 - Tag height = scale × 1.5.
+
+## Drafting order and details from FACTORY TEMPLATE.dwg (2026-12-21)
+Follow Flow A in `KNOWLEDGE/FACTORY_TEMPLATE.md` step by step: outline/grid → doors by type → offices/rooms → production areas on column lines (temporary) → door-to-door routes → layout → symbols → equipment + yellow outlines → tags → notes → check.
+- Walls: W1 (200 brick + in-wall sliding window) unless the user names W2/W3. Corner with steel column: run stops at the column, second run rotated 90 deg.
+- Steel columns: template block `សសរដែក`, centred on grid points.
+- Exit doors from Blocks.dwg by opening width: Swing A 1200 / B 1800 / C 3000, Sliding One Side A 3000 / B 4000 / C 5000, Sliding Both Sides A 4000 / B 5000 / C 6000, Rolling A 3000 / B 4000 (bollards) / C 4000 (+1000 wicket).
+- Equipment: named blocks from Blocks.dwg (sewing, linking, ironing, QC, packaging, knitting, cutting CNC, printing, dryers, racks); dynamic ones keep their visibility/stretch defaults unless the sketch gives a length.

@@ -21,3 +21,8 @@ Use a copy of the approved template. Preserve title block and border. Create/cop
 - Deliver only the project DWG.
 - Keep DXF intermediates in `OUTPUT/WORK/dxf/`.
 - Plot the PDF only after the user confirms the drawing is done.
+
+## Sheet rules from FACTORY TEMPLATE Flows (2026-12-21)
+- Production layout: largest scale 1:100 … 1:550 that fits; if 1:550 does not fit, split into Part I / Part II layouts (break line at the cut). Leave the bottom or right band free for the emergency note and office-number list.
+- Site layout: leave room for the Google-map crop (location plan), the QR code and the facility schedule view.
+- Factory name and address come from the ministry PDF (registration form).

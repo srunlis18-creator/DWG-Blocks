@@ -42,3 +42,9 @@ python -m ENGINE.house_style.profile --dwg "<ref.dwg>" --name <id>
 python -m ENGINE.house_style.catalogue --dxf <dxf> --blocks "A|B|C" --out OUTPUT/PREVIEW/house_style/<id>_blocks.png
 ```
 Then update `house_style.json` (measured = SOURCE, block roles = INFERRED). No verification questions.
+
+## The user's drafting order (FACTORY TEMPLATE.dwg Flows, 2026-12-21)
+Every new factory follows the two flows written in the template (full text in `KNOWLEDGE/FACTORY_TEMPLATE.md`):
+- **Production building (11 steps):** outline + grid → doors by type (sketch shortcut word) → offices/rooms + blocks → production areas cut on column lines (temporary boundaries) → door-to-door evacuation routes (none along the boundary wall) → layout page 2 at 1:100-1:550 (else Part I/II) → emergency symbols per sketch → equipment blocks per area + yellow line outlines → bilingual tags (one per area, offices numbered) → emergency + production notes, name/address from the ministry PDF → drawing check.
+- **Overall layout (12 steps):** boundary from the Google-map image → read roofs/trees/garden/entrance → road to the national road (+ far-side road) → sidewalk trimmed at the entrance → buildings per sketch → roof hatch → boiler/generator/compressor/waste/accommodation/car+moto parking/garden/trees → number tags → site layout view with room for map crop + QR → facility schedule view → QR → north arrow + location crop with the requested plot.
+Map these onto the six stages above: Flow steps 1-5 = stage 4 geometry, 6 and 10 = stage 5 sheets, 11 = stage 6 QC.

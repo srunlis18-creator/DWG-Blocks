@@ -14,3 +14,8 @@ Use a project-approved Khmer-English terminology dictionary. Do not machine-inve
 - Both the measured-by (វាស់ដោយ) and drawn-by (គូសដោយ) rows: ធួនធីដាវ (no space; Limon `FYnFIdav`).
 - No English NOTES block on sheets. The safety legend is the user's pasted note (សម្គាល់ in Limon R1).
 - Limon legacy fonts are cp1252 glyph codes, not Unicode. The code table is in house-style-redraw/SKILL.md. Check new strings by rendering them.
+
+## Tagging rules from FACTORY TEMPLATE Flows (2026-12-21)
+- One tag per production area, in the middle of it, placed in the running space between lines; Khmer (Limon) first, English under/next to it and smaller.
+- Move arrows and symbols off the text. Office rooms too small for a tag get 01, 02 … and a numbered list outside the viewport.
+- The template's area-name list (x -100 m) and Blocks.dwg LABEL_KH/LABEL_EN captions are the Khmer terminology source (Limon codes, verify by rendering).

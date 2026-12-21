@@ -8,6 +8,7 @@ human-readable summary of what was learned between 2026-12-10 and 2026-12-16.
 |---|---|
 | `HOUSE_STYLE_AND_RULES.md` | Decisions HS-01 / HS-04 and every user rule, by drawing element |
 | `WORKFLOW.md` | Which route to use, the six stages, gates, commands, the KH_FACTORY_0821 run |
+| `FACTORY_TEMPLATE.md` | The user's FACTORY TEMPLATE.dwg: Flows A (production) / B (site), W1-W3 walls, symbol key, Blocks.dwg catalogue, LANG LANG example (2026-12-21) |
 | `LESSONS_AND_PITFALLS.md` | Things that cost a failed run once |
 | `LIMON_KHMER_CODES.md` | Limon S1 / R1 legacy glyph codes found so far |
 | `SKILLS_INDEX.md` | The 16 skills: when each one triggers |

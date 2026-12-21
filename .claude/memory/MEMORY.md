@@ -6,3 +6,4 @@
 - [One file per project](one-file-per-project.md) — all sheets as layouts of one DWG + one PDF; no revision files; ask before deleting old ones
 - [DWG only, PDF on confirm](dwg-only-pdf-on-confirm.md) — no DXF outputs; plot PDF only after the user confirms
 - [Site sheet scale](site-sheet-scale.md) — 01-SITE viewport = our plot at close scale (1:350), not whole park; edit DWG in place
+- [Factory template flows](factory-template-flows.md) — new factories follow Flows A/B in FACTORY TEMPLATE.dwg; W1 wall, doors from Blocks.dwg, KNOWLEDGE/FACTORY_TEMPLATE.md

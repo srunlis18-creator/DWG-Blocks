@@ -18,3 +18,8 @@
 - **Style master** has 40k+ entities: never scan model space in COM loops.
 - **Viewport extents:** keep within 62.4 m of height for 1:300 on the 208 mm viewport; 388 mm width fits ~110 m at 1:300.
 - **Limon fonts** are cp1252 glyph codes, not Unicode: keep exactly, never re-encode; verify by rendering the TTF.
+- **This PC (DESKTOP-15JL8QA) has AutoCAD 2022 and Revit, no 2023/2024 accoreconsole:** set `ACCORE_EXE=C:\Program Files\Autodesk\AutoCAD 2022\accoreconsole.exe`. It reads AC1032 files fine.
+- **FACTORY TEMPLATE header INSUNITS = 6 (m)** but every coordinate is mm. Trust measured text heights / dims, not INSUNITS; set INSUNITS 4 in our outputs.
+- **Dynamic blocks show as `*U##`** in DXF: real name = BLOCK_RECORD xdata `AcDbBlockRepBTag` (code 1005 handle -> block record name).
+- **Rendering a 59k-entity DXF region with ezdxf/matplotlib takes ~10 min**: run it in the background and filter by region first.
+- **Blocks.dwg install scripts** check `DWGNAME = BLOCKS.DWG` and an empty target window; never run them on a project drawing.

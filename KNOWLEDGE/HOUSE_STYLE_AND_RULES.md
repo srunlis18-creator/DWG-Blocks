@@ -9,6 +9,7 @@ Status labels used everywhere: SOURCE, APPROVED, DEFAULT, INFERRED, UNRESOLVED.
 - **Name Production in Factory.dwg** (`INPUT/BLOCKS`) — base drawing copied at the start of every sheet; blocks `steel`, `Rolling door`, `window`, `Door`, `Exit`, `LE`, `Alarm`, `kkuk`; Khmer+English area tags.
 - **Factory Block.dwg** (`INPUT/BLOCKS`) — `Full-set` exit arrangement; equipment (sewing line 23818 x 2600, iron, packing, knitting).
 - **safety_legend_note.dxf** (`DATA/house_style/assets`) — the user's own safety legend note.
+- **FACTORY TEMPLATE.dwg** + **Blocks.dwg** + **Pallet Rack.dwg** (`INPUT/BLOCKS`, scanned 2026-12-21) — the user's own drafting order (Flows A/B), wall types W1-W3, sketch-symbol key, steel column `សសរដែក`, `Arrow2`, named exit-door / gate / utility / equipment blocks, LANG LANG worked example. Details: `KNOWLEDGE/FACTORY_TEMPLATE.md`.
 
 ## Decisions (APPROVED 2026-12-10)
 - **HS-01:** boundary walls 200 mm on every side (`02-Wall`); offices/rooms inside 100 mm (`01-Wall`).
@@ -71,3 +72,13 @@ Status labels used everywhere: SOURCE, APPROVED, DEFAULT, INFERRED, UNRESOLVED.
 - Sketch jobs: assume, don't ask; record INFERRED / DEFAULT in the model and QC report.
 - Before drawing an element, measure how the reference DWGs/library draw it and copy that.
 - Every user correction goes into house_style.json and the matching skill the same day.
+
+## From FACTORY TEMPLATE.dwg (2026-12-21, SOURCE unless marked)
+- Wall types: **W1** 200 brick + in-wall sliding window (3 lines), **W2** 200 + louvre panel (INFERRED), **W3** 200 + `$TCHSYS$WIN2D` 3600 window band. A sketch or the user names the type; W1 is the plain brick wall.
+- Corner with steel column (Corn1): wall runs stop at the column; the second run is the first rotated 90 deg about it.
+- Room doors: opening 200-250 from the wall/partition corner ("pin any room"); toilet room 2000 x 1250 clear, 100 walls.
+- Steel column block `សសរដែក` (template) — use it for steel-column jobs instead of `steel`/`column1` when the template is the base.
+- Doors: pick from Blocks.dwg `Exit Door - <Sliding One Side|Sliding Both Sides|Rolling|Swing> <A|B|C>` by the opening width (table in FACTORY_TEMPLATE.md). Gates: `Main Gate A/B/C`.
+- Evacuation arrows: green `Arrow2` in aisles (LANG LANG); our yellow two-line paths stay the default when the user asks for routes.
+- Production lines: yellow rectangle slightly outside each line; one bilingual tag per area (Khmer Limon, English smaller under it); small offices numbered 01, 02 … with the list outside the view.
+- Production sheet scale 1:100 … 1:550; above that split into Part I / Part II (one layout each).
