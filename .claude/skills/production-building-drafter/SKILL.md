@@ -24,3 +24,6 @@ Follow Flow A in `KNOWLEDGE/FACTORY_TEMPLATE.md` step by step: outline/grid → 
 - Steel columns: template block `សសរដែក`, centred on grid points.
 - Exit doors from Blocks.dwg by opening width: Swing A 1200 / B 1800 / C 3000, Sliding One Side A 3000 / B 4000 / C 5000, Sliding Both Sides A 4000 / B 5000 / C 6000, Rolling A 3000 / B 4000 (bollards) / C 4000 (+1000 wicket).
 - Equipment: named blocks from Blocks.dwg (sewing, linking, ironing, QC, packaging, knitting, cutting CNC, printing, dryers, racks); dynamic ones keep their visibility/stretch defaults unless the sketch gives a length.
+
+## New factory from the template flows
+Use `ENGINE/new_factory/build.py` with a project model (see KNOWLEDGE/FACTORY_TEMPLATE.md, "Drawing a new factory with these flows"). Use every Blocks.dwg block the project needs, choose door types by area use, mark assumptions INFERRED, deliver DWG only until the user confirms.

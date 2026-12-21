@@ -26,3 +26,6 @@ A user asks to create or update a coordinated factory/site CAD drawing package.
 
 ## Order of work (user's FACTORY TEMPLATE Flows, 2026-12-21)
 For a new factory run Flow B (site) and Flow A (each production building) from `KNOWLEDGE/FACTORY_TEMPLATE.md`, using `INPUT/BLOCKS/FACTORY TEMPLATE.dwg` symbols and `Blocks.dwg` named blocks. Inputs to look for: Google-map image + link (`INPUT/Google Map`), sketches (`INPUT/SKETCH`), ministry PDF for name/address (`INPUT/PDF`).
+
+## New factory from the template flows
+Use `ENGINE/new_factory/build.py` with a project model (see KNOWLEDGE/FACTORY_TEMPLATE.md, "Drawing a new factory with these flows"). Use every Blocks.dwg block the project needs, choose door types by area use, mark assumptions INFERRED, deliver DWG only until the user confirms.

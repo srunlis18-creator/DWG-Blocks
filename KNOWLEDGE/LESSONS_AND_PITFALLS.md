@@ -23,3 +23,8 @@
 - **Dynamic blocks show as `*U##`** in DXF: real name = BLOCK_RECORD xdata `AcDbBlockRepBTag` (code 1005 handle -> block record name).
 - **Rendering a 59k-entity DXF region with ezdxf/matplotlib takes ~10 min**: run it in the background and filter by region first.
 - **Blocks.dwg install scripts** check `DWGNAME = BLOCKS.DWG` and an empty target window; never run them on a project drawing.
+- **Copying the template layout '2' into more layouts (2026-12-21):** a new layout needs its own main viewport (`reset_main_viewport`) plus the source page setup incl. `plot_window_*`, `paper_image_origin_*`, `limmin/limmax`; otherwise the main viewport plots empty and the sheet is shifted 23 mm.
+- **Template viewport clip polygons are lost in DXF** (`clipping_boundary_handle` reads None): set the legend viewport to 254.7..434.7 and the left note viewport to 46.7..254.7 (the clip rectangles), or they spill past the title block.
+- **The base drawing already has blocks named like Blocks.dwg ones** (`Sewing Line` is 23.8 m long in the base, 5.7 m in Blocks.dwg; also Human, steel, inodoro, C1, column1 ...): rename the base block to `<name> (base)` before importing, or the Importer silently keeps the wrong one.
+- **Site plan and building plans in one model space:** draw the site 300 m away (outlines + roof hatch only) and give a building sheet a narrower main viewport when the next building would show in it.
+- **accoreconsole 2022 builds + plots 3 layouts of an 8 MB drawing in ~15 s**: check plots are cheap; keep them in OUTPUT/WORK and plot the issue PDF only after the user confirms.

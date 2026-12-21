@@ -45,3 +45,6 @@ Draw boundary, main gate, sidewalk, road, and production building using approved
 
 ## Site flow from FACTORY TEMPLATE.dwg (2026-12-21)
 Follow Flow B in `KNOWLEDGE/FACTORY_TEMPLATE.md`: Google-map boundary (measure segments) → read roofs/trees/entrance → road to the national road with arrow heads + ឆ្ពោះទៅ… label → sidewalk trimmed at the gate → buildings 01, 02 … per sketch → blue PLASTI roof hatch → boiler/generator/compressor/waste/dormitory/parking/garden/trees (Blocks.dwg `Boiler A/B`, `Air Compressor A/B`, `Main Gate A/B/C`) → numbered circles → schedule សម្គាល់ (LANG LANG order: security post, generator, dormitory, canteen, moto parking, domestic waste, car parking, hazardous, non-hazardous, main electrical, air compressor, firewood, EDC; assembly area unnumbered) → location crop ប្លង់បង្ហាញទីតាំង with ទីតាំងស្នើសុំ red box, north "N", QR "Scan for location".
+
+## New factory from the template flows
+Use `ENGINE/new_factory/build.py` with a project model (see KNOWLEDGE/FACTORY_TEMPLATE.md, "Drawing a new factory with these flows"). Use every Blocks.dwg block the project needs, choose door types by area use, mark assumptions INFERRED, deliver DWG only until the user confirms.

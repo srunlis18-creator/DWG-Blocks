@@ -121,3 +121,22 @@ Blocks.dwg (dynamic where marked *):
 `COLUMN` (ACI 9), `EVAC 1` (labels + symbols), `EVAC 5`, `PLUMA01`/`PISOS` (arrow), `WINDOW` (4), `DIM` (1),
 `CEN` (CENTER), `DEFPOINTS`. Dimstyles `1-200 … 1-500` (txt 1.5, oblique ticks) and `1-300_Arrow`.
 Layouts in the template are empty Letter stubs: sheets come from our A3 title block (Sein/Kniteracy), not from here.
+
+## Drawing a new factory with these flows (first used for SAIER, 2026-12-21)
+
+`ENGINE/new_factory/build.py --model DATA/projects/<ID>/model.json` follows Flow A for every building and Flow B for the site,
+in one DWG with layouts `01-SITE`, `02-BLDG-A`, `03-BLDG-B` copied from the template layout '2':
+
+1. Grid from `"21@6000"` style strings, steel column `សសរដែក` at every grid point (user's choice for SAIER: steel in both buildings).
+2. W1 brick wall 200 span by span between column faces; a door from Blocks.dwg where the model puts one, otherwise a W1 in-wall
+   sliding window (3 lines + jambs). Door block base = outside face, local +Y into the building.
+3. Offices with 100 walls (stopped at column faces) and Swing A doors; annexes in 200 brick without columns.
+4. Production zones in yellow, equipment by library block name (Blocks.dwg sizes), bilingual tag per zone (Khmer Limon first).
+5. Aisles = two yellow edge lines + Arrow2 every 6 m pointing to the nearest exit along the aisle.
+6. Exit set at every exit door: Exit sign outside; alarm, extinguisher, first aid, emergency light along the inner face; hose reel on
+   the other side. Extra alarm + extinguisher every ~2 bays on long walls.
+7. Site at +300 m: double red land line, roads / sidewalk trimmed at the gate, PLASTI roof hatch (colour 175), numbered
+   facilities + schedule in the left viewport, location map image + QR of the map link, north arrow from the map.
+8. Legend viewport = the user's safety note; left viewport = production-area note (building) or schedule (site).
+9. Every position not from a source goes into `assumptions` and the QC report as INFERRED.
+The project model itself stays in `DATA/projects/` (client data, not in this repo).
