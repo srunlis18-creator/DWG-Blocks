@@ -26,3 +26,6 @@ Use a copy of the approved template. Preserve title block and border. Create/cop
 - Production layout: largest scale 1:100 … 1:550 that fits; if 1:550 does not fit, split into Part I / Part II layouts (break line at the cut). Leave the bottom or right band free for the emergency note and office-number list.
 - Site layout: leave room for the Google-map crop (location plan), the QR code and the facility schedule view.
 - Factory name and address come from the ministry PDF (registration form).
+
+## User corrections 21-12-2026 (SAIER)
+Copy W1, Sewing4 sewing lines, the 1-xxx dimstyle and the emergency symbols exactly from FACTORY TEMPLATE.dwg (layer 0, no colour/thickness, template scales) and compare the plot with the template before reporting. Dimensions black and thin; area text 1.5-2 x scale; English company name then Khmer; address in Khmer; Latin letters in Limon text in an English font; site plan north up with map + QR top right. Details: KNOWLEDGE/HOUSE_STYLE_AND_RULES.md.

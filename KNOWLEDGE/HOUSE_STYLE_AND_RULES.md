@@ -82,3 +82,20 @@ Status labels used everywhere: SOURCE, APPROVED, DEFAULT, INFERRED, UNRESOLVED.
 - Evacuation arrows: green `Arrow2` in aisles (LANG LANG); our yellow two-line paths stay the default when the user asks for routes.
 - Production lines: yellow rectangle slightly outside each line; one bilingual tag per area (Khmer Limon, English smaller under it); small offices numbered 01, 02 … with the list outside the view.
 - Production sheet scale 1:100 … 1:550; above that split into Part I / Part II (one layout each).
+
+## User corrections on SAIER (21-12-2026) - copy the template, never re-invent
+- **Copy, don't approximate:** W1, the sewing line, the dimension style and the emergency symbols are taken entity for entity
+  / setting for setting from FACTORY TEMPLATE.dwg, then the plot is compared with the template before reporting.
+- **W1 window:** 2000 opening; sash lines at wall centre +60 (-955..955), +30 (-955..955), 0 (-970..970); end frames
+  (±1000,60)-(±955,60)-(±955,30)-(±970,30)-(±970,0)-(±1000,0); jamb lines across the wall at ±1000; all layer 0 ByLayer
+  (no colour, no thickness). Wall outline 02-Wall lineweight 0.05 runs through the window; ANSI31 x1000 hatch layer 0 ByBlock,
+  only on the solid pieces.
+- **Sewing line = Sewing4 only** (one machine block): two rows 1450 apart, machines every 1415.5, rot 270, lines 4600 apart.
+  Never use the multi-machine 'Sewing Line' blocks (they contain QC tables).
+- **Dimensions:** black, no thickness: layer 0, colour ByBlock, the template's 1-xxx dimstyle (dimasz 1.0). Never a red DIM layer.
+- **Emergency symbols, arrows, columns:** layer 0 (hairline) at the template insert scales. Never on a layer with a lineweight.
+- **Production-area text:** 1.5-2 x the view scale (2 x 400 = 800 at 1:400).
+- **Title block:** English company name first, Khmer company name behind it (Limon); address in Khmer (Limon).
+- **Latin letters inside Limon text** (អគារ A) must switch to an English font: Limon maps A/B to Khmer glyphs.
+- **Site plan orientation:** north up (turn the plan so the map north arrow points up); text stays horizontal; location map and
+  QR in the top-right corner.

@@ -44,8 +44,10 @@ YELLOW = {"layer": "0", "color": 40, "true_color": 0xF8D731, "lineweight": 13}
 GREEN = {"layer": "EVAC 1", "color": 3}
 
 # real-size symbol heights (mm) measured on the LANG LANG example in FACTORY TEMPLATE.dwg
-SYM = {"alarm": ("Alarm", 790), "extinguisher": ("A$C41437C33", 1170), "first_aid": ("sign 13", 830),
-       "light": ("A$C30A24CF6", 840), "hose": ("kkuk", 990), "exit": ("Exit", None), "arrow": ("Arrow2", 1274)}
+# insert scales copied from FACTORY TEMPLATE.dwg (most used value per block); all on layer 0 (hairline), as there
+SYM = {"alarm": ("Alarm", 0.535), "extinguisher": ("A$C41437C33", 35.451), "first_aid": ("sign 13", 4.228),
+       "light": ("A$C30A24CF6", 759.992), "hose": ("kkuk", 0.38), "exit": ("Exit", 1.914), "arrow": ("Arrow2", 1.0)}
+SYM_LAYER = "0"
 
 
 def spacing(expr):
@@ -111,7 +113,7 @@ class Factory:
         return self.poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], layer, **kw)
 
     def hatch(self, pts, pattern="ANSI31", scale=1000.0, angle=0.0, layer="00", color=256, definition=None):
-        h = self.msp.add_hatch(color=color, dxfattribs={"layer": layer, "lineweight": 0})
+        h = self.msp.add_hatch(color=color, dxfattribs={"layer": layer})
         if pattern == "SOLID":
             h.set_solid_fill(color=color)
         else:
@@ -123,7 +125,7 @@ class Factory:
         """Khmer (Limon) first, English under it and smaller (Flow A step 9)."""
         parts = []
         if kh:
-            parts.append(KH + kh)
+            parts.append(KH + kh.replace("{EN}", EN))
         if en:
             parts.append(r"\H%.3fx;" % en_ratio + EN + en)
         body = r"\pxqc;{" + r"\P".join(parts) + "}"
@@ -173,6 +175,14 @@ class Factory:
                 got.append(n)
             imp.import_tables("dimstyles")
             imp.finalize()
+            if key == "template":           # same-named dimstyles: the template's settings win (user 2026-12-21)
+                for ds in src.dimstyles:
+                    n = ds.dxf.name
+                    if n in self.doc.dimstyles and n.startswith("1-"):
+                        tgt = self.doc.dimstyles.get(n)
+                        for k, v in ds.dxf.all_existing_dxf_attribs().items():
+                            if k.startswith("dim") and not k.endswith("_handle") and k not in ("dimtxsty", "dimblk", "dimldrblk", "dimblk1", "dimblk2"):
+                                tgt.dxf.set(k, v)
             self.report.setdefault("imported", {})[key] = got
             log.info("imported %d blocks from %s", len(got), key)
 
@@ -191,7 +201,7 @@ class Factory:
         for x in X:
             for y in Y:
                 self.place(self.m["columns"]["block"], (x, y), scale=1.0, rotation=self.m["columns"].get("rotation", 0),
-                           layer="COLUMN")
+                           layer="0", color=0)
                 self.cols.append((x, y, hx, hy))
         self.count("steel_columns", len(X) * len(Y))
         # step 01 + 02: W1 walls span by span with doors by type, window in every other bay
@@ -205,7 +215,7 @@ class Factory:
             self.door(d)
         for r in b.get("rooms", []):
             if not r.get("skip_tag"):
-                self.tag(r.get("kh"), r["en"], r["at"][0], r["at"][1], r.get("h", th * 0.8), rotation=r.get("rot", 0))
+                self.tag(r.get("kh"), r["en"], r["at"][0], r["at"][1], r.get("h", 1.5 * S), rotation=r.get("rot", 0))
             for f in r.get("blocks", []):
                 self.equipment(f)
         # step 04/08: production areas, equipment and yellow outlines
@@ -217,7 +227,7 @@ class Factory:
             self.count("production_zones")
             if z.get("en"):
                 tx, ty = z.get("tag_at", ((x0 + x1) / 2, (y0 + y1) / 2))
-                self.tag(z.get("kh"), z["en"], tx, ty, th, rotation=z.get("tag_rot", 0))
+                self.tag(z.get("kh"), z["en"], tx, ty, z.get("h", 2.0 * S), rotation=z.get("tag_rot", 0))
         # step 05: evacuation routes door to door + arrows to the nearest exit
         for a in b.get("aisles", []):
             self.aisle(a)
@@ -228,7 +238,8 @@ class Factory:
             self.wall_symbol(p)
         self.dims(b, X, Y, S)
         # building title under the plan
-        self.tag(b.get("title_kh"), b["title_en"], (X[0] + X[-1]) / 2, b["_bub"][1] - b["_bub"][4] - 9.5 * S, th * 1.4)
+        self.tag(b.get("title_kh"), b["title_en"], (X[0] + X[-1]) / 2, b["_bub"][1] - b["_bub"][4] - 10.5 * S, 3.0 * S,
+                 en_ratio=0.7)
 
     def grid(self, b, X, Y, S):
         r, h = 4 * S, 2.4 * S
@@ -266,21 +277,32 @@ class Factory:
         ux, uy = (x1 - x0) / L, (y1 - y0) / L
         nx, ny = -uy * t / 2, ux * t / 2
         pts = [(x0 + nx, y0 + ny), (x1 + nx, y1 + ny), (x1 - nx, y1 - ny), (x0 - nx, y0 - ny)]
-        self.poly(pts, layer)
-        self.hatch(pts, "ANSI31", hscale, 0.0, "00", definition=ANSI31_IMPERIAL)
+        self.poly(pts, layer, lineweight=5)
+        self.hatch(pts, "ANSI31", hscale, 0.0, "0", color=0, definition=ANSI31_IMPERIAL)
         self.count(f"wall_{int(t)}_pieces")
 
-    def window_w1(self, c, u, length, t):
-        """W1 window (FACTORY TEMPLATE Knowledge panel): 3 lines inside the wall + jamb lines across it."""
+    # FACTORY TEMPLATE.dwg W1 sample (x 1748..3748, wall centre y 43260): local x along the wall from the window
+    # centre, local y across the wall from the wall centre line, +y = the face the sashes sit on.
+    W1_LEN = 2000.0
+    W1_LINES = [[(-955, 60), (955, 60)], [(-955, 30), (955, 30)], [(-970, 0), (970, 0)]]
+    W1_POLYS = [[(-1000, 60), (-955, 60), (-955, 30), (-970, 30), (-970, 0), (-1000, 0)],
+                [(1000, 60), (955, 60), (955, 30), (970, 30), (970, 0), (1000, 0)],
+                [(-1000, 100), (-1000, -100)], [(1000, 100), (1000, -100)]]
+
+    def window_w1(self, c, u, length=None, t=200):
+        """W1 in-wall sliding window, entity for entity as in the template (layer 0, ByLayer)."""
         n = (-u[1], u[0])
-        a = (c[0] - u[0] * length / 2, c[1] - u[1] * length / 2)
-        bb = (c[0] + u[0] * length / 2, c[1] + u[1] * length / 2)
-        for off in (-t * 0.15, 0.0, t * 0.15):
-            self.msp.add_line((a[0] + n[0] * off, a[1] + n[1] * off), (bb[0] + n[0] * off, bb[1] + n[1] * off),
-                              dxfattribs={"layer": "WINDOW"})
-        for p in (a, bb):
-            self.msp.add_line((p[0] - n[0] * t / 2, p[1] - n[1] * t / 2), (p[0] + n[0] * t / 2, p[1] + n[1] * t / 2),
-                              dxfattribs={"layer": "WINDOW"})
+
+        def w(p):
+            return (c[0] + u[0] * p[0] + n[0] * p[1], c[1] + u[1] * p[0] + n[1] * p[1])
+        for a, b in self.W1_LINES:
+            self.msp.add_line(w(a), w(b), dxfattribs={"layer": "0"})
+        for i, pl in enumerate(self.W1_POLYS):
+            self.poly([w(p) for p in pl], "0", close=i < 2)
+        # wall faces run through the window like the template's single wall outline
+        L = self.W1_LEN / 2
+        for side in (-t / 2, t / 2):
+            self.msp.add_line(w((-L, side)), w((L, side)), dxfattribs={"layer": "02-Wall", "lineweight": 5})
         self.count("windows_W1")
 
     def perimeter(self, b, X, Y):
@@ -307,7 +329,7 @@ class Factory:
                     w = d["width"]
                     openings.append((mid - w / 2, mid + w / 2, d))
                 if not openings and (side, i) not in skip and (c - a) > 2500:
-                    wl = min(self.m["walls"]["window_len"], (c - a) - 1500)
+                    wl = self.W1_LEN
                     mid = (a + c) / 2
                     openings.append((mid - wl / 2, mid + wl / 2, None))
                 cur = a
@@ -429,8 +451,8 @@ class Factory:
                 tgt = min(exits, key=lambda s: abs(s - k))
                 sgn = 1 if tgt > k else -1
                 ang = math.degrees(math.atan2(uy * sgn, ux * sgn)) - 90        # Arrow2 points +Y
-                self.place(SYM["arrow"][0], (x0 + ux * k, y0 + uy * k), height=SYM["arrow"][1] * a.get("arrow_k", 1.0),
-                           rotation=ang, layer="EVAC 1")
+                self.place(SYM["arrow"][0], (x0 + ux * k, y0 + uy * k), scale=SYM["arrow"][1],
+                           rotation=ang, layer=SYM_LAYER, color=0)
                 self.count("arrows")
             k += a.get("pitch", 6000)
         self.count("route_segments")
@@ -446,24 +468,24 @@ class Factory:
         ang = math.degrees(math.atan2(uy, ux))
         if ang > 90 or ang <= -90:
             ang += 180
-        self.place(SYM["exit"][0], ex, width=2600, rotation=ang, layer="EVAC 1")
+        self.place(SYM["exit"][0], ex, scale=SYM["exit"][1], rotation=ang, layer=SYM_LAYER, color=0)
         seq = ["alarm", "extinguisher", "first_aid", "light"]
         k = w / 2 + 600
         for key in seq:
             name, h = SYM[key]
             p = (cx + ux * s * k + nx * off_in, cy + uy * s * k + ny * off_in)
-            self.place(name, p, height=h, layer="EVAC 1")
+            self.place(name, p, scale=h, layer=SYM_LAYER)
             k += 1000
         name, h = SYM["hose"]
         p = (cx - ux * s * (w / 2 + 900) + nx * (off_in + 100), cy - uy * s * (w / 2 + 900) + ny * (off_in + 100))
-        self.place(name, p, height=h, layer="EVAC 1")
+        self.place(name, p, scale=h, layer=SYM_LAYER)
         self.count("exit_sets")
 
     def wall_symbol(self, p):
         for key in p["keys"]:
             name, h = SYM[key]
             self.place(name, (p["at"][0] + p.get("dx", 0) * p["keys"].index(key),
-                              p["at"][1] + p.get("dy", 0) * p["keys"].index(key)), height=h, layer="EVAC 1")
+                              p["at"][1] + p.get("dy", 0) * p["keys"].index(key)), scale=h, layer=SYM_LAYER)
         self.count("wall_symbol_groups")
 
     def dims(self, b, X, Y, S):
@@ -472,15 +494,15 @@ class Factory:
         base_y = bot - r - 1.5 * S
         for i in range(len(X) - 1):
             self.msp.add_linear_dim(base=(X[0], base_y), p1=(X[i], Y[0]), p2=(X[i + 1], Y[0]), dimstyle=ds,
-                                    dxfattribs={"layer": "DIM"}).render()
+                                    dxfattribs={"layer": "0", "color": 0}).render()
         self.msp.add_linear_dim(base=(X[0], base_y - 3 * S), p1=(X[0], Y[0]), p2=(X[-1], Y[0]), dimstyle=ds,
-                                dxfattribs={"layer": "DIM"}).render()
+                                dxfattribs={"layer": "0", "color": 0}).render()
         base_x = right + r + 1.5 * S
         for i in range(len(Y) - 1):
             self.msp.add_linear_dim(base=(base_x, Y[0]), p1=(X[-1], Y[i]), p2=(X[-1], Y[i + 1]), angle=90,
-                                    dimstyle=ds, dxfattribs={"layer": "DIM"}).render()
+                                    dimstyle=ds, dxfattribs={"layer": "0", "color": 0}).render()
         self.msp.add_linear_dim(base=(base_x + 3 * S, Y[0]), p1=(X[-1], Y[0]), p2=(X[-1], Y[-1]), angle=90,
-                                dimstyle=ds, dxfattribs={"layer": "DIM"}).render()
+                                dimstyle=ds, dxfattribs={"layer": "0", "color": 0}).render()
         self.count("dimension_chains", 4)
 
     # ------------------------------------------------------------ Flow B: site
@@ -537,7 +559,7 @@ class Factory:
         self.count("trees", len(st.get("trees", [])))
         if st.get("assembly"):
             x, y = st["assembly"]
-            self.place("hom", (x, y), height=4000, layer="EVAC 1")
+            self.place("hom", (x, y), height=4000, layer=SYM_LAYER)
             self.tag("kEnøgRbmUlpþúM", "Assembly area", x, y - 3500, th * 0.7, layer="SITE-TEXT")
         for t in st.get("texts", []):
             self.tag(t.get("kh"), t["en"], t["at"][0], t["at"][1], t.get("h", th), layer="SITE-TEXT",
@@ -726,18 +748,18 @@ class Factory:
             elif re.fullmatch(r"\d\d", t):
                 e.text = e.text.replace(t, sp["no"])
             elif "ExSRcvak" in e.text:
-                e.text = r"\pxqc;{" + KHR + r"\C7;" + sp["title_kh"] + r"\P\H0.6x;" + EN + sp["title_en"] + "}"
+                e.text = r"\pxqc;{" + KHR + r"\C7;" + sp["title_kh"].replace("{EN}", EN) + "}"
 
     def title_block(self):
         p = self.m["project"]
         mts = list(self.doc.blocks.get("SHEET").query("MTEXT"))
         name_rows = [e.dxf.insert.y for e in mts if "KUseday" in e.text or "vas;eday" in e.text]
         for e in mts:
-            if "SEIN TOGETHER" in e.text:
-                e.text = (r"\pxqc;{" + KHR + r"\H0.55332x;\C7;" + p["company_kh"] +
-                          r"\P\fArial|b1|i0|c0|p34;\H0.8x;\C256;" + p["company_en"] + "}")
-            elif "Le Urban" in e.text:
-                e.text = (r"{" + KH + r"\C7;        \C256;Gasydæan³ " + EN + r"\C7;" + p["address_note"] + "}")
+            if "SEIN TOGETHER" in e.text:         # English name first, Khmer name behind it (user 2026-12-21)
+                e.text = (r"\pxqc;{\fArial|b1|i0|c0|p34;\H0.44266x;\C256;" + p["company_en"] +
+                          r"\P" + KHR + r"\H1.25x;\C7;" + p["company_kh"] + "}")
+            elif "Le Urban" in e.text:            # address in Khmer (user 2026-12-21)
+                e.text = (r"{" + KH + r"\C7;        \C256;Gasydæan³ \C7;" + p["address_kh"] + "}")
             elif re.search(r"\d\d ?-\d\d-20\d\d", e.text):
                 e.text = re.sub(r"\d\d ?-\d\d-20\d\d", p["date"], e.text)
             elif ("Limon" in e.text and 225 < e.dxf.insert.x < 270

@@ -28,3 +28,5 @@
 - **The base drawing already has blocks named like Blocks.dwg ones** (`Sewing Line` is 23.8 m long in the base, 5.7 m in Blocks.dwg; also Human, steel, inodoro, C1, column1 ...): rename the base block to `<name> (base)` before importing, or the Importer silently keeps the wrong one.
 - **Site plan and building plans in one model space:** draw the site 300 m away (outlines + roof hatch only) and give a building sheet a narrower main viewport when the next building would show in it.
 - **accoreconsole 2022 builds + plots 3 layouts of an 8 MB drawing in ~15 s**: check plots are cheap; keep them in OUTPUT/WORK and plot the issue PDF only after the user confirms.
+- **'§' is a Limon glyph (្ធ in RbB½n§)**: never use it as a markup character inside Limon strings; the engine uses `{EN}`.
+- **MTEXT \H..x factors are cumulative** inside one MTEXT: after `\H0.44266x` English, Khmer needs `\H1.25x` to reach 0.553 of base.
