@@ -21,6 +21,7 @@ import json
 import logging
 import math
 import re
+import sys
 from pathlib import Path
 
 import ezdxf
@@ -843,8 +844,18 @@ def main(argv=None):
     ap.add_argument("--model", type=Path, required=True)
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
-    build(a.model.resolve())
+    model = a.model.resolve()
+    out = build(model)
+    # every build is checked against the sketch reading form; the DXF is kept, but a failed check returns 1
+    reading = model.with_name("sketch_reading.json")
+    if not reading.exists():
+        log.error("no %s: read the sketch into the form first (KNOWLEDGE/SKETCH_READING_FORM.md)", reading.name)
+        return 1
+    from ENGINE.qc import sketch_checks          # imported here: sketch_checks uses this module
+    return sketch_checks.main(["--model", str(model), "--reading", str(reading), "--dxf", str(out),
+                               "--out", str(ROOT / "OUTPUT" / "QC" / f"{out.stem}_sketch_checks.json")])
 
 
 if __name__ == "__main__":
-    main()
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main())
