@@ -26,6 +26,8 @@ L = [
     '(defun *error* (m) (lg (strcat "ERROR " m)) (princ))',
     '(setvar "FILEDIA" 0) (setvar "CMDDIA" 0) (setvar "ATTREQ" 0) (setvar "CLAYER" "0") (setvar "OSMODE" 0)',
     '(setq IU (getvar "INSUNITS")) (setvar "INSUNITS" 0)',   # no unit rescale between Blocks.dwg and the drawing
+    *[f'(if (tblsearch "BLOCK" "{n}") (command "_.-RENAME" "_B" "{n}" "{n} (base)"))'   # older same-name defs
+      for n in sorted({it["block"] for it in items})],
     '(command "_.-INSERT" (strcat WD "Blocks_copy.dwg") "0,-900000" "1" "1" "0")',
     '(command "_.ERASE" (entlast) "")',
     '(command "_.-PURGE" "_B" "Blocks_copy" "_N")',
@@ -52,7 +54,10 @@ r = subprocess.run([sys.executable, str(ROOT / "AUTOCAD" / "dynamic_blocks" / "r
                     "--dwg", str(a.dwg), "--timeout", "180"])
 log = (work / "run.log").read_text(errors="replace")
 for f in work.glob("work.dwl*"):
-    f.unlink()                                   # lock files left when our own process is closed
+    try:
+        f.unlink()                               # lock files left when our own process is closed
+    except OSError:
+        pass
 if "DONE" in log and "ERROR" not in log:
     shutil.copy(work / "work.dwg", a.out)
     print("wrote", a.out)

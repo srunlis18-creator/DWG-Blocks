@@ -83,4 +83,4 @@ and in `DATA/house_style/house_style.json`.
 - **Reading the Kniteracy DXF:** it is 115 MB, so run probes in the background.
 
 ## Lis's sketch rules (22-12-2026)
-Numbers along x/y are grid lines; the outer grid is the boundary wall and rooms beyond it are an annex outside the building. One dynamic Linking line per sewing line, stretched by "Line Length" (AUTOCAD/place_dynamic.py), never copied. Head-table person faces the table. Label sewing against the wall; walkway/evacuation route between label sewing and sewing lines; routes offset inside the wall. Compare each sketch page with the plot before reporting. Details: KNOWLEDGE/LESSONS_AND_PITFALLS.md.
+Numbers along x/y are grid lines; the outer grid is the boundary wall and rooms beyond it are an annex outside the building. One dynamic Blocks.dwg `Sewing Line` per sewing line, stretched by "Line Length" (AUTOCAD/place_dynamic.py), never copied. Head-table person faces the table. Label sewing against the wall; walkway/evacuation route between label sewing and sewing lines; routes offset inside the wall. Compare each sketch page with the plot before reporting. Details: KNOWLEDGE/LESSONS_AND_PITFALLS.md.
