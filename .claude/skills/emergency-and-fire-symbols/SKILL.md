@@ -29,3 +29,6 @@ Small rectangle = `Alarm`; circle = extinguisher (`A$C41437C33`); concentric cir
 
 ## User corrections 21-12-2026 (SAIER)
 Copy W1, the 1-xxx dimstyle and the emergency symbols exactly from FACTORY TEMPLATE.dwg (layer 0, no colour/thickness, template scales) and compare the plot with the template before reporting. Dimensions black and thin; area text 1.5-2 x scale; English company name then Khmer; address in Khmer; Latin letters in Limon text in an English font; site plan north up with map + QR top right. Details: KNOWLEDGE/HOUSE_STYLE_AND_RULES.md.
+
+## Lis's drafting flows
+Follow KNOWLEDGE/LIS_DRAFTING_FLOWS.md step by step (Instruction.pdf 22-12-2026). Key: no evacuation route along the boundary wall (arrows only); one yellow rectangle + Khmer/English tag per production line; one note per area; number small offices 01, 02 with a note outside the view.

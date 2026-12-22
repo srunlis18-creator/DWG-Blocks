@@ -240,7 +240,8 @@ class Factory:
             for f in z.get("equipment", []):
                 self.equipment(f)
             x0, y0, x1, y1 = z["rect"]
-            self.rect((x0, y0, x1, y1), **YELLOW)
+            if z.get("outline", True):          # False = reference area only (Lis flow 04: delete after)
+                self.rect((x0, y0, x1, y1), **YELLOW)
             self.count("production_zones")
             if z.get("en"):
                 tx, ty = z.get("tag_at", ((x0 + x1) / 2, (y0 + y1) / 2))
@@ -458,7 +459,7 @@ class Factory:
         L = math.hypot(x1 - x0, y1 - y0)
         ux, uy = (x1 - x0) / L, (y1 - y0) / L
         nx, ny = -uy, ux
-        for s in (-1, 1):
+        for s in ((-1, 1) if a.get("lines", True) else ()):   # route along the wall: arrows only (flow 05)
             self.msp.add_line((x0 + nx * w / 2 * s, y0 + ny * w / 2 * s), (x1 + nx * w / 2 * s, y1 + ny * w / 2 * s),
                               dxfattribs=dict(YELLOW))
         exits = a.get("exits_at", [0.0, L])          # distances along the aisle where it meets an exit
