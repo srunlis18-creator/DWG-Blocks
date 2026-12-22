@@ -1,0 +1,23 @@
+{
+ "note": "One entry per block. status: APPROVED (Lis said so), SOURCE (read or measured in our drawings), INFERRED (guess, still to confirm). A null value means not recorded yet, never 'none'.",
+ "blocks": {
+  "Alarm": {"role": "fire_alarm", "place": "inside", "legend": "Emergency alarm", "facing": "upright", "status": "SOURCE"},
+  "A$C41437C33": {"role": "fire_extinguisher", "place": "inside", "legend": "Fire extinguisher", "facing": "upright", "status": "SOURCE"},
+  "sign 13": {"role": "first_aid", "place": "inside", "legend": "First aid kit", "facing": "upright", "status": "SOURCE"},
+  "EMERGENCY LIGHT": {"role": "emergency_light", "place": "inside", "legend": "Emergency light", "facing": "upright", "look": "orange twin lamp, made by the engine from the safety legend", "status": "SOURCE"},
+  "LE": {"role": "emergency_light", "place": "inside", "legend": "Emergency light", "facing": "upright", "look": "orange twin lamp, older library block", "status": "SOURCE"},
+  "A$C30A24CF6": {"role": "electrical_switch", "place": "inside", "legend": "Electrical switch", "facing": "upright", "look": "yellow triangle with a lightning bolt. NOT the emergency light", "status": "SOURCE"},
+  "Smoke": {"role": "smoke_detector", "place": "inside", "legend": "Smoke detector", "facing": "any", "status": "SOURCE"},
+  "kkuk": {"role": "hose_reel", "place": "either", "legend": "Hose reel", "facing": null, "status": "SOURCE"},
+  "Exit": {"role": "exit_sign", "place": "either", "legend": null, "facing": "readable, parallel to the wall", "status": "SOURCE"},
+  "hom": {"role": "assembly_area", "place": "outside", "legend": "Assembly area", "facing": "upright", "status": "SOURCE"},
+  "Arrow2": {"role": "evacuation_arrow", "place": "inside", "legend": "Evacuate direction", "facing": "+Y at rotation 0", "status": "SOURCE"},
+  "arrow": {"role": "evacuation_arrow", "place": "inside", "legend": "Evacuate direction", "facing": "-Y at rotation 0", "status": "SOURCE"},
+  "សសរដែក": {"role": "steel_column", "facing": "centred on the grid point", "status": "SOURCE"},
+  "Human": {"role": "person", "facing": "-Y at rotation 0; must face the table or machine", "status": "SOURCE"},
+  "Linking line": {"role": "sewing_line", "facing": null, "stretch": "Line Length (start 1362.2, step about 1430)", "rule": "one block per line, stretched, never copied along the line; head table with a Human facing it at the start", "status": "INFERRED", "why": "sketch page 3 says 'using linking symbol'; Lis has not confirmed the drawn result yet"},
+  "Sewing Line": {"role": "sewing_line_with_qc", "facing": null, "stretch": "Line Length", "rule": "carries QC head boxes; not for sewing lines drawn with the linking symbol", "status": "INFERRED"},
+  "Label sewing": {"role": "label_sewing", "facing": null, "stretch": null, "rule": "against the wall, no walkway behind it", "status": "APPROVED"},
+  "Exit Door - Rolling C": {"role": "exit_door", "facing": "+Y into the building; base on the outside face", "look": "shutter with a 1000 mm exit door beside it", "status": "SOURCE"}
+ }
+}

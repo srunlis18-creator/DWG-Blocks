@@ -84,3 +84,7 @@ and in `DATA/house_style/house_style.json`.
 
 ## Lis's sketch rules (22-12-2026)
 Numbers along x/y are grid lines; the outer grid is the boundary wall and rooms beyond it are an annex outside the building. Sewing lines: one dynamic Blocks.dwg `Linking line` per line with a head table (Shirt Table + Human facing it), stretched by "Line Length" (AUTOCAD/place_dynamic.py), never copied (Lis 22-12-2026; sketch: "using linking symbol"). Do not use the 'Sewing Line' blocks (they carry QC head boxes). Head-table person faces the table. Label sewing against the wall; walkway/evacuation route between label sewing and sewing lines; routes offset inside the wall. Compare each sketch page with the plot before reporting. Details: KNOWLEDGE/LESSONS_AND_PITFALLS.md.
+
+## Step 0 and last step
+- First write the reading form (`KNOWLEDGE/SKETCH_READING_FORM.md`). Take block names, meanings and directions from `DATA/house_style/block_registry.json`; a `null` there means look at the block before placing it, then record it.
+- `ENGINE/new_factory/build.py` checks the drawing against the form. Fix every FAIL marked CRITICAL or MAJOR before showing Lis anything, then compare each sketch page with the plot side by side.

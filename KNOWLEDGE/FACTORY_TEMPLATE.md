@@ -27,7 +27,8 @@ Status: panel texts and measured sizes = SOURCE. Meanings of symbols / block rol
 4. Using column lines in both directions as reference, cut the floor into rectangular production areas.
    The area boundaries are construction only — delete them when the drawing is finished.
 5. Evacuation routes from door to door (main aisle to every Exit). Do NOT draw a route along the
-   boundary wall; arrows only show the running direction there.
+   boundary wall; arrows only show the running direction there. (Lis 22-12-2026: a route beside the wall is fine when its
+   edge is at least 1 m inside it.)
 6. Layout page 2: fit the production plan at 1:100 … 1:550 max. If 1:550 still does not fit, split into
    Part I / Part II (page 2 + page 3, each "zoom to fit front area", break line at the cut). Drag the view to
    leave room at the bottom or right for the emergency note and office tags.
