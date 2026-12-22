@@ -46,7 +46,7 @@ GREEN = {"layer": "EVAC 1", "color": 3}
 # real-size symbol heights (mm) measured on the LANG LANG example in FACTORY TEMPLATE.dwg
 # insert scales copied from FACTORY TEMPLATE.dwg (most used value per block); all on layer 0 (hairline), as there
 SYM = {"alarm": ("Alarm", 0.535), "extinguisher": ("A$C41437C33", 35.451), "first_aid": ("sign 13", 4.228),
-       "light": ("A$C30A24CF6", 759.992), "hose": ("kkuk", 0.38), "exit": ("Exit", 1.914), "arrow": ("Arrow2", 1.0)}
+       "light": ("EMERGENCY LIGHT", 2120.0), "hose": ("kkuk", 0.38), "exit": ("Exit", 1.914), "arrow": ("Arrow2", 1.0)}
 SYM_LAYER = "0"
 
 
@@ -73,6 +73,21 @@ class Factory:
         self._ext = {}
         self.cols = []
         self.report = {"blocks": {}, "counts": {}, "inferred": list(model.get("assumptions", []))}
+        self._emergency_light()
+
+    def _emergency_light(self):
+        """Emergency light = the orange twin-lamp symbol of the safety legend (its anonymous *U1), copied into a named
+        block. A$C30A24CF6 (yellow triangle with a bolt) is the electrical symbol and must not stand for it."""
+        if "EMERGENCY LIGHT" in self.doc.blocks:
+            return
+        src = ezdxf.readfile(ROOT / "DATA" / "house_style" / "assets" / "safety_legend_note.dxf")
+        blk = self.doc.blocks.new("EMERGENCY LIGHT")
+        for e in src.blocks["*U1"]:
+            c = e.copy()
+            c.dxf.layer = "0"
+            if c.dxf.color == 256:
+                c.dxf.color = 30
+            blk.add_entity(c)
 
     # ------------------------------------------------------------ utilities
     def count(self, k, n=1):
@@ -423,7 +438,7 @@ class Factory:
         if d.get("exit"):
             u = (abs(ny), abs(nx))
             self.report.setdefault("_extra_exits", []).append(d)
-            self.exit_set({"c": (x, y), "u": u, "n": (nx, ny), "w": d.get("width", 1200), "t": t, "sym_side": 1})
+            self.exit_set({"c": (x, y), "u": u, "n": (nx, ny), "w": d.get("width", 1200), "t": t, "sym_side": d.get("sym_side", 1)})
 
     def equipment(self, f):
         """Equipment block(s): at [x,y] centre, rot, count n with step [dx,dy]."""

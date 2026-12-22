@@ -66,7 +66,7 @@ Status: panel texts and measured sizes = SOURCE. Meanings of symbols / block rol
 - Dormitory example: spans dimensioned "Span", 200 boundary wall, beds + wardrobe block.
 - Sketch-symbol key (sketch mark = block): small rectangle = `Alarm` (hand bell); circle = fire extinguisher
   (`A$C41437C33`); concentric circles = hose reel `kkuk`; + = first aid `sign 13` (green); triangle =
-  `A$C30A24CF6` (orange triangle on EVAC 1; INFERRED emergency light).
+  `A$C30A24CF6` (triangle with a bolt on EVAC 1) = electrical symbol, NOT the emergency light; emergency light = orange twin lamp (*U385 / legend *U1).
 
 ## Skills panel (measured)
 - **Corn1, corner with steel column**: the two 200 wall runs stop at the column; each run is dimensioned "Span";

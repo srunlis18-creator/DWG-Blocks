@@ -90,8 +90,7 @@ Status labels used everywhere: SOURCE, APPROVED, DEFAULT, INFERRED, UNRESOLVED.
   (±1000,60)-(±955,60)-(±955,30)-(±970,30)-(±970,0)-(±1000,0); jamb lines across the wall at ±1000; all layer 0 ByLayer
   (no colour, no thickness). Wall outline 02-Wall lineweight 0.05 runs through the window; ANSI31 x1000 hatch layer 0 ByBlock,
   only on the solid pieces.
-- **Sewing line = Sewing4 only** (one machine block): two rows 1450 apart, machines every 1415.5, rot 270, lines 4600 apart.
-  Never use the multi-machine 'Sewing Line' blocks (they contain QC tables).
+- **Sewing line = one dynamic Blocks.dwg `Linking line` per line with a head table (Shirt Table + Human facing it), stretched by "Line Length" (AUTOCAD/place_dynamic.py), never copied (Lis 22-12-2026; sketch: "using linking symbol"). Do not use the 'Sewing Line' blocks (they carry QC head boxes).** (Superseded the older 'Sewing4 copies' rule.)
 - **Dimensions:** black, no thickness: layer 0, colour ByBlock, the template's 1-xxx dimstyle (dimasz 1.0). Never a red DIM layer.
 - **Emergency symbols, arrows, columns:** layer 0 (hairline) at the template insert scales. Never on a layer with a lineweight.
 - **Production-area text:** 1.5-2 x the view scale (2 x 400 = 800 at 1:400).
