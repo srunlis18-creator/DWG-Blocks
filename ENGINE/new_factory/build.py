@@ -218,6 +218,8 @@ class Factory:
                 self.tag(r.get("kh"), r["en"], r["at"][0], r["at"][1], r.get("h", 1.5 * S), rotation=r.get("rot", 0))
             for f in r.get("blocks", []):
                 self.equipment(f)
+            for o in r.get("outlines", []):     # machine with no library block: plain outline on layer 0
+                self.rect(tuple(o), layer="0")
         # step 04/08: production areas, equipment and yellow outlines
         for z in b.get("zones", []):
             for f in z.get("equipment", []):
