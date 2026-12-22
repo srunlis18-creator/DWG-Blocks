@@ -20,3 +20,4 @@
 1 grid lines both ways are the reference points · 2 combine all sketch pages on the grid.
 
 Engine support: zone `"outline": False` (reference area only), per-line zones with their own tag, aisle `"lines": False` (arrows only), exit/room door `"sym_side": -1`.
+- Zone `"item_rects": True` draws the flow-08 yellow rectangle round each item group (blocks within 600 mm are one group). Small offices: tag "01".."04" matching their row number in the production note.

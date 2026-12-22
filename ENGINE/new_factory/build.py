@@ -237,8 +237,11 @@ class Factory:
                 self.rect(tuple(o), layer="0")
         # step 04/08: production areas, equipment and yellow outlines
         for z in b.get("zones", []):
+            ents = []
             for f in z.get("equipment", []):
-                self.equipment(f)
+                ents += self.equipment(f) or []
+            if z.get("item_rects"):
+                self.item_rects(ents, gap=z.get("item_gap", 600))
             x0, y0, x1, y1 = z["rect"]
             if z.get("outline", True):          # False = reference area only (Lis flow 04: delete after)
                 self.rect((x0, y0, x1, y1), **YELLOW)
@@ -445,11 +448,39 @@ class Factory:
         """Equipment block(s): at [x,y] centre, rot, count n with step [dx,dy]."""
         n = f.get("n", 1)
         dx, dy = f.get("step", (0, 0))
+        out = []
         for k in range(n):
             x, y = f["at"][0] + dx * k, f["at"][1] + dy * k
-            self.place(f["block"], (x, y), scale=f.get("scale"), height=f.get("height"), width=f.get("width"),
-                       rotation=f.get("rot", 0), layer=f.get("layer", "0"), centred=f.get("centred", True))
+            out.append(self.place(f["block"], (x, y), scale=f.get("scale"), height=f.get("height"), width=f.get("width"),
+                       rotation=f.get("rot", 0), layer=f.get("layer", "0"), centred=f.get("centred", True)))
         self.count("equipment", n)
+        return [e for e in out if e is not None]
+
+    def item_rects(self, ents, gap=600, off=150):
+        """Lis flow 08: a yellow rectangle round each production line / item group (blocks closer than `gap`
+        are one group), offset slightly out."""
+        from ezdxf import bbox as _bb
+        boxes = []
+        for e in ents:
+            b = _bb.extents([e], fast=True)
+            if b.has_data:
+                boxes.append([b.extmin.x, b.extmin.y, b.extmax.x, b.extmax.y])
+        merged = True
+        while merged:
+            merged = False
+            for i in range(len(boxes)):
+                for j in range(i + 1, len(boxes)):
+                    A, B = boxes[i], boxes[j]
+                    if A[0] - gap < B[2] and B[0] - gap < A[2] and A[1] - gap < B[3] and B[1] - gap < A[3]:
+                        boxes[i] = [min(A[0], B[0]), min(A[1], B[1]), max(A[2], B[2]), max(A[3], B[3])]
+                        del boxes[j]
+                        merged = True
+                        break
+                if merged:
+                    break
+        for b in boxes:
+            self.rect((b[0] - off, b[1] - off, b[2] + off, b[3] + off), **YELLOW)
+        self.count("item_rects", len(boxes))
 
     # -- evacuation -------------------------------------------------------------
     def aisle(self, a):
