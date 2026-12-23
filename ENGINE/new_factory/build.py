@@ -48,6 +48,9 @@ GREEN = {"layer": "EVAC 1", "color": 3}
 SYM = {"alarm": ("Alarm", 0.535), "extinguisher": ("A$C41437C33", 35.451), "first_aid": ("sign 13", 4.228),
        "light": ("EMERGENCY LIGHT", 2120.0), "hose": ("kkuk", 0.38), "exit": ("Exit", 1.914), "arrow": ("Arrow2", 1.0)}
 SYM_LAYER = "0"
+# Lis 23-12: use the template's own symbols. The evacuation arrow is the dynamic block "arrow" (points -Y, scale
+# 0.948) and the emergency light the dynamic block "LE" (scale 1786); both are placed by AutoCAD after the DXF.
+DYN_SYM = {"arrow": ("arrow", 0.948, 180.0), "light": ("LE", 1786.0, 0.0)}
 
 
 def spacing(expr):
@@ -73,6 +76,7 @@ class Factory:
         self._ext = {}
         self.cols = []
         self.report = {"blocks": {}, "counts": {}, "inferred": list(model.get("assumptions", []))}
+        self.dyn = []                       # dynamic template symbols for the AutoCAD step
         self._emergency_light()
 
     def _emergency_light(self):
@@ -500,8 +504,7 @@ class Factory:
                 tgt = min(exits, key=lambda s: abs(s - k))
                 sgn = 1 if tgt > k else -1
                 ang = math.degrees(math.atan2(uy * sgn, ux * sgn)) - 90        # Arrow2 points +Y
-                self.place(SYM["arrow"][0], (x0 + ux * k, y0 + uy * k), scale=SYM["arrow"][1],
-                           rotation=ang, layer=SYM_LAYER, color=0)
+                self.sym("arrow", (x0 + ux * k, y0 + uy * k), rotation=ang)
                 self.count("arrows")
             k += a.get("pitch", 6000)
         self.count("route_segments")
@@ -521,20 +524,30 @@ class Factory:
         seq = ["alarm", "extinguisher", "first_aid", "light"]
         k = w / 2 + 600
         for key in seq:
-            name, h = SYM[key]
             p = (cx + ux * s * k + nx * off_in, cy + uy * s * k + ny * off_in)
-            self.place(name, p, scale=h, layer=SYM_LAYER)
+            self.sym(key, p)
             k += 1000
-        name, h = SYM["hose"]
-        p = (cx - ux * s * (w / 2 + 900) + nx * (off_in + 100), cy - uy * s * (w / 2 + 900) + ny * (off_in + 100))
-        self.place(name, p, scale=h, layer=SYM_LAYER)
+        if self.m.get("hose_reels", True):     # Lis 23-12: hose reels only where the sketch draws them
+            p = (cx - ux * s * (w / 2 + 900) + nx * (off_in + 100), cy - uy * s * (w / 2 + 900) + ny * (off_in + 100))
+            self.sym("hose", p)
         self.count("exit_sets")
+
+    def sym(self, key, p, rotation=0.0):
+        """Safety symbol: template dynamic block via the AutoCAD step when the model asks for it, else a static insert."""
+        if key in DYN_SYM and self.m.get("dynamic_symbols"):
+            name, sc, rot0 = DYN_SYM[key]
+            self.dyn.append({"block": name, "at": [round(p[0], 1), round(p[1], 1)], "scale": sc,
+                             "rot": round((rotation + rot0) % 360, 2), "src": "template"})
+            self.count("dynamic_" + name)
+            return
+        name, h = SYM[key]
+        kw = {"color": 0} if key == "arrow" else {}
+        self.place(name, p, scale=h, rotation=rotation, layer=SYM_LAYER, **kw)
 
     def wall_symbol(self, p):
         for key in p["keys"]:
-            name, h = SYM[key]
-            self.place(name, (p["at"][0] + p.get("dx", 0) * p["keys"].index(key),
-                              p["at"][1] + p.get("dy", 0) * p["keys"].index(key)), scale=h, layer=SYM_LAYER)
+            self.sym(key, (p["at"][0] + p.get("dx", 0) * p["keys"].index(key),
+                           p["at"][1] + p.get("dy", 0) * p["keys"].index(key)))
         self.count("wall_symbol_groups")
 
     def dims(self, b, X, Y, S):
@@ -864,6 +877,7 @@ def build(model_path: Path) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     doc.header["$INSUNITS"] = 4
     doc.saveas(out)
+    f.report["dynamic_inserts"] = f.dyn
     (out.parent / f"{model['project']['id']}_build_report.json").write_text(
         json.dumps(f.report, indent=1, ensure_ascii=False), encoding="utf-8")
     log.info("wrote %s", out)

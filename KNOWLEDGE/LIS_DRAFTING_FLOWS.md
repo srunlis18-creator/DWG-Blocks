@@ -21,3 +21,14 @@
 
 Engine support: zone `"outline": False` (reference area only), per-line zones with their own tag, aisle `"lines": False` (arrows only), exit/room door `"sym_side": -1`.
 - Zone `"item_rects": True` draws the flow-08 yellow rectangle round each item group (blocks within 600 mm are one group). Small offices: tag "01".."04" matching their row number in the production note.
+
+## Lis 23-12-2026
+- Core knowledge = only two DWGs: FACTORY TEMPLATE.dwg and Blocks.dwg. Use their symbols; never invent one when they have it.
+  Evacuation arrow = the template's dynamic `arrow` (scale 0.948, points -Y), emergency light = dynamic `LE` (scale ~1786).
+  Both are placed by AutoCAD (`place_dynamic.py --report <build_report>`; model `"dynamic_symbols": true`). Force the
+  scale after -INSERT: with INSUNITS 0 a mm block is divided by 25.4.
+- Draw a symbol only when neither DWG has one (meeting table, reception counter) — chairs `yiu8i` / `uikji` from the template.
+- Hose reels only where the sketch draws them (model `"hose_reels": false`).
+- No head table at the start of a sewing line.
+- A main evacuation path runs from grid 1 to grid 7 (wall to wall).
+- Small offices: number + note (template flow 09); keep desks clear of the exit symbols.

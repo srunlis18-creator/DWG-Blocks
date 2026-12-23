@@ -14,11 +14,15 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--model", type=Path, required=True)
 ap.add_argument("--dwg", type=Path, required=True)
 ap.add_argument("--out", type=Path, required=True)
+ap.add_argument("--report", type=Path, help="build report whose dynamic_inserts (template symbols) are added")
 a = ap.parse_args()
 work = ROOT / "OUTPUT" / "WORK" / "acad_dyn"
 work.mkdir(parents=True, exist_ok=True)
 shutil.copy(ROOT / "INPUT" / "BLOCKS" / "Blocks.dwg", work / "Blocks_copy.dwg")   # never touch the library
+shutil.copy(ROOT / "INPUT" / "BLOCKS" / "FACTORY TEMPLATE.dwg", work / "Template_copy.dwg")
 items = json.loads(a.model.read_text(encoding="utf-8")).get("dynamic_inserts", [])
+if a.report:
+    items += json.loads(a.report.read_text(encoding="utf-8")).get("dynamic_inserts", [])
 L = [
     '(vl-load-com)',
     '(setq WD "@WORK@")',
@@ -30,7 +34,10 @@ L = [
       for n in sorted({it["block"] for it in items})],
     '(command "_.-INSERT" (strcat WD "Blocks_copy.dwg") "0,-900000" "1" "1" "0")',
     '(command "_.ERASE" (entlast) "")',
+    '(command "_.-INSERT" (strcat WD "Template_copy.dwg") "0,-1900000" "1" "1" "0")',
+    '(command "_.ERASE" (entlast) "")',
     '(command "_.-PURGE" "_B" "Blocks_copy" "_N")',
+    '(command "_.-PURGE" "_B" "Template_copy" "_N")',
     '(defun props (e / o) (setq o (vlax-ename->vla-object e)) '
     '(mapcar (function (lambda (p) (cons (vla-get-propertyname p) p))) '
     '(vlax-safearray->list (vlax-variant-value (vla-getdynamicblockproperties o)))))',
@@ -41,7 +48,11 @@ L = [
 first = True
 for it in items:
     x, y = it["at"]
-    L.append(f'(command "_.-INSERT" "{it["block"]}" "{x},{y}" "1" "1" "{it.get("rot", 0)}")')
+    sc = it.get("scale", 1)
+    L.append(f'(command "_.-INSERT" "{it["block"]}" "{x},{y}" "{sc}" "{sc}" "{it.get("rot", 0)}")')
+    # force the scale: block-unit conversion (e.g. template blocks in mm while INSUNITS is 0) would rescale them
+    L.append(f'(setq o (vlax-ename->vla-object (entlast))) (vla-put-XScaleFactor o {float(sc)}) '
+             f'(vla-put-YScaleFactor o {float(sc)}) (vla-put-ZScaleFactor o {float(sc)})')
     if first:
         L.append('(lg (strcat "PROPS " (vl-princ-to-string (mapcar (function car) (props (entlast))))))')
         first = False
