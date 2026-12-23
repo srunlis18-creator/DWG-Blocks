@@ -140,15 +140,17 @@ class Factory:
         h.paths.add_polyline_path(pts, is_closed=True)
         return h
 
-    def tag(self, kh, en, x, y, h, layer="EVAC 1", rotation=0.0, en_ratio=0.8):
+    def tag(self, kh, en, x, y, h, layer="EVAC 1", rotation=0.0, en_ratio=0.8, one_line=False):
         """Khmer (Limon) first, English under it and smaller (Flow A step 9)."""
         parts = []
         if kh:
             parts.append(KH + kh.replace("{EN}", EN))
         if en:
             parts.append(r"\H%.3fx;" % en_ratio + EN + en)
-        body = r"\pxqc;{" + r"\P".join(parts) + "}"
-        w = max(len(en or "") * 0.55 * en_ratio, len(kh or "") * 0.5, 2) * h + h
+        body = r"\pxqc;{" + ("  " if one_line else r"\P").join(parts) + "}"
+        w = (max(len(en or "") * 0.55 * en_ratio, len(kh or "") * 0.5, 2) * h + h) * 1.3   # no stray wraps
+        if one_line:
+            w = (len(en or "") * 0.55 * en_ratio + len(kh or "") * 0.5 + 2) * h
         t = self.msp.add_mtext(body, dxfattribs={"layer": layer, "char_height": h, "attachment_point": 5,
                                                  "width": w, "rotation": rotation})
         t.dxf.insert = (x, y)
@@ -252,7 +254,8 @@ class Factory:
             self.count("production_zones")
             if z.get("en"):
                 tx, ty = z.get("tag_at", ((x0 + x1) / 2, (y0 + y1) / 2))
-                self.tag(z.get("kh"), z["en"], tx, ty, z.get("h", 2.0 * S), rotation=z.get("tag_rot", 0))
+                self.tag(z.get("kh"), z["en"], tx, ty, z.get("h", 2.0 * S), rotation=z.get("tag_rot", 0),
+                         one_line=z.get("one_line", False))
         # step 05: evacuation routes door to door + arrows to the nearest exit
         for a in b.get("aisles", []):
             self.aisle(a)

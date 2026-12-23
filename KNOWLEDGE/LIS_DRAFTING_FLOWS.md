@@ -32,3 +32,6 @@ Engine support: zone `"outline": False` (reference area only), per-line zones wi
 - No head table at the start of a sewing line.
 - A main evacuation path runs from grid 1 to grid 7 (wall to wall).
 - Small offices: number + note (template flow 09); keep desks clear of the exit symbols.
+- Self-check before sending (Lis 23-12 "check the plan by yourself"): no tag on furniture, columns or another tag; tags off
+  the column rows; rooms too small for words get the note number; evacuation passages (e.g. to an annex exit) kept clear
+  of racks; trees clear of walls, gates and number tags; site labels inside the boundary.
