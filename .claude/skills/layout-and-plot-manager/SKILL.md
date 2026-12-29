@@ -6,6 +6,9 @@ description: >
 
 # Layout and Plot Manager
 
+## Newest rules (28-12-2026) - these win
+Read `KNOWLEDGE/LIS_STANDING_RULES.md` first. Revise the existing DWG in place and keep Lis's edits; no renamed copies. No PDF until Lis approves.
+
 Use a copy of the approved template. Preserve title block and border. Create/copy named layouts, set page size, orientation, plot area, viewport scale, plot style (CTB/STB), printer/PDF device, lineweight plotting, and title-block attributes. Read settings from the supplied template or ask the user. Do not assume a reference PDF's A3 scale applies to another project. Publish PDF and preview images; verify printable extents and legibility.
 
 ## One file per project - user rule 2026-12-15 (APPROVED)

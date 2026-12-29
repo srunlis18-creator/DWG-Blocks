@@ -6,6 +6,7 @@ human-readable summary of what was learned between 2026-12-10 and 2026-12-16.
 
 | File | What it holds |
 |---|---|
+| `LIS_STANDING_RULES.md` | **Read first.** Lis's newest rules (to 28-12-2026); they win over the other notes |
 | `HOUSE_STYLE_AND_RULES.md` | Decisions HS-01 / HS-04 and every user rule, by drawing element |
 | `WORKFLOW.md` | Which route to use, the six stages, gates, commands, the KH_FACTORY_0821 run |
 | `FACTORY_TEMPLATE.md` | The user's FACTORY TEMPLATE.dwg: Flows A (production) / B (site), W1-W3 walls, symbol key, Blocks.dwg catalogue, LANG LANG example (2026-12-21) |

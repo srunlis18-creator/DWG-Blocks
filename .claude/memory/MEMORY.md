@@ -1,3 +1,4 @@
+- [Lis standing rules](lis-standing-rules.md) — READ FIRST: newest rules to 28-12-2026, existing emergency blocks only, OO = extinguisher, edit the DWG in place, no repeated questions
 - [House style reference](house-style-reference.md) — Sein = style master, Kniteracy = complete set, HK Meitai (INPUT/TEMPLATE) = boundary-wall + hatch template; style in DATA/house_style/
 - [accoreconsole from Bash](accoreconsole-from-bash.md) — MSYS mangles /i /s; use subprocess or MSYS_NO_PATHCONV=1, CRLF script, QUIT
 - [Learn without asking](learn-without-asking.md) — learning passes record findings as INFERRED; no verify questions

@@ -6,6 +6,9 @@ description: >
 
 # Emergency and Fire Symbols
 
+## Newest rules (28-12-2026) - these win
+Read `KNOWLEDGE/LIS_STANDING_RULES.md` first. Existing blocks only, never created, redrawn or exploded; the arrow stays the dynamic `arrow` block, in the legend too. OO and circle-with-ring on Lis's sketches = extinguisher. Check every symbol against the source blocks before delivering.
+
 Read symbol definitions from the approved block library and the drawing legend. At each designated exit, place emergency light, emergency bell/alarm, and fire extinguisher as requested by the user. Place other symbols only where shown or approved. Never determine regulatory spacing, mounting height, travel distance, or code compliance by guess. Flag missing fire-safety design criteria for qualified review.
 
 ## House exit set (learned 2026-12-10)
@@ -25,7 +28,7 @@ Evacuation paths are two yellow edge lines (ACI 40, true colour F8D731, lw 0.13)
 - Check after plotting: zoom each exit at 300-600 dpi; no symbol may touch another symbol, a fire line, the Exit-sign frame or a yellow route edge.
 
 ## Sketch shorthand (FACTORY TEMPLATE Knowledge panel, 2026-12-21)
-Small rectangle = `Alarm`; circle = extinguisher (`A$C41437C33`); concentric circles = hose reel `kkuk`; + = first aid `sign 13`; orange twin lamp = emergency light (`EMERGENCY LIGHT`, made by the engine from the safety legend); the yellow triangle with a bolt `A$C30A24CF6` is the electrical symbol, never the emergency light. Place symbols where the sketch marks them (Flow A step 7); LANG LANG also puts a cluster at each exit and along the walls about every second bay, Exit signs outside. Aisle arrows: green `Arrow2` toward the nearest exit; no route along the boundary wall.
+Small rectangle = `Alarm`; circle = extinguisher (`A$C41437C33`); concentric circles = hose reel `kkuk` in the template key, but extinguisher on Lis's sketches (28-12-2026); + = first aid `sign 13`; orange twin lamp = emergency light (the existing dynamic `LE`; set `"dynamic_symbols": true`, never the engine-made `EMERGENCY LIGHT`); the yellow triangle with a bolt `A$C30A24CF6` is the electrical symbol, never the emergency light. Place symbols where the sketch marks them (Flow A step 7); LANG LANG also puts a cluster at each exit and along the walls about every second bay, Exit signs outside. Aisle arrows: green `Arrow2` toward the nearest exit; no route along the boundary wall.
 
 ## User corrections 21-12-2026 (SAIER)
 Copy W1, the 1-xxx dimstyle and the emergency symbols exactly from FACTORY TEMPLATE.dwg (layer 0, no colour/thickness, template scales) and compare the plot with the template before reporting. Dimensions black and thin; area text 1.5-2 x scale; English company name then Khmer; address in Khmer; Latin letters in Limon text in an English font; site plan north up with map + QR top right. Details: KNOWLEDGE/HOUSE_STYLE_AND_RULES.md.

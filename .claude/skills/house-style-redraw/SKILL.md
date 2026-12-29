@@ -9,6 +9,9 @@ description: >
 
 # House-style redraw: client PDF -> our DWG -> our PDF
 
+## Newest rules (28-12-2026) - these win
+Read `KNOWLEDGE/LIS_STANDING_RULES.md` first. Existing emergency blocks only, never redrawn or exploded. Revise the existing DWG in place. When Lis says to follow a file, it replaces the old layout.
+
 The style is data, not memory: read `DATA/house_style/house_style.json` before drawing.
 Never hard-code layers or block names in generators.
 
