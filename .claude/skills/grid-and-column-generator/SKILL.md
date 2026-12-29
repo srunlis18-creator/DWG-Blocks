@@ -6,6 +6,9 @@ description: >
 
 # Grid and Column Generator
 
+## Newest rules (28-12-2026) - these win
+Read `KNOWLEDGE/LIS_STANDING_RULES.md` first. One steel column on the sketch = steel everywhere. Look for whole equal bays; do not stretch the grid to a written overall size that includes the wall offset.
+
 Accept grid expressions such as `2@5m + 4@6m + 2@5m`, parse to millimetre bay lengths, and calculate cumulative coordinates. Validate total dimensions against source dimension strings. Draw gridlines and bubbles using template standards. Place columns only at approved coordinates and approved column type.
 
 User drafting defaults: concrete 300x300 mm; steel description 200x300x6x8 mm. Steel description must be clarified as a profile/envelope before production. Do not infer structural adequacy.

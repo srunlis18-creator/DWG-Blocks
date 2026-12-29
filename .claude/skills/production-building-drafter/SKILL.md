@@ -6,6 +6,9 @@ description: >
 
 # Production Building Drafter
 
+## Newest rules (28-12-2026) - these win
+Read `KNOWLEDGE/LIS_STANDING_RULES.md` first. Steel-column buildings: boundary wall outside the columns. Replace yellow goods and machine boxes with existing blocks at true size and check clearances; no matching block = name it for Lis, never draw one.
+
 Use approved geometry model only. Draw 200 mm perimeter walls span-by-span from column face to column face, resolve corners, wall returns, openings and door jambs. Apply approved hatch and lineweights. Insert approved door blocks for sliding, rolling/shutter and normal doors. Place safety symbols at every designated exit according to approved offsets. Draw 100 mm office partitions and normal doors. Insert production equipment and zones from source/approved coordinates. Label every production area in Khmer and English using verified terminology and a Khmer-capable font. Report missing labels, collisions and unresolved dimensions.
 
 ## From a sketch

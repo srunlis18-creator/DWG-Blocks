@@ -5,6 +5,9 @@ description: Turn a hand sketch (INPUT/SKETCH) of a production building into our
 
 # Sketch -> factory production drawing
 
+## Newest rules (28-12-2026) - these win
+Read `KNOWLEDGE/LIS_STANDING_RULES.md` first. Existing emergency blocks only. Count the bays both ways. Steel-column buildings: boundary wall outside the columns. Follow Lis's red evacuation lines exactly. Revise the existing DWG in place.
+
 The user's standing instruction (2026-12-10): assume what is unknown, do not ask for confirmation,
 record every assumption as INFERRED / DEFAULT in the model and the QC report, and save new knowledge here
 and in `DATA/house_style/house_style.json`.

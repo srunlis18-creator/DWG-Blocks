@@ -6,6 +6,9 @@ description: >
 
 # Sketch Interpreter
 
+## Newest rules (28-12-2026) - these win
+Read `KNOWLEDGE/LIS_STANDING_RULES.md` first. OO and circle-with-ring = extinguisher. One steel column drawn = all columns steel. Count the bays both ways; a written total can include the wall offset (25 m = 3 x 8 m grid). Settle small points as listed assumptions; do not ask again.
+
 Read image orientation, scale references, dimensions, annotations, grid/bay relationships, room boundaries, doors, circulation, and facility locations. Use image processing/OCR as aids, not as authority. If no known dimension or scale reference exists, treat geometry as schematic and request at least one calibration dimension. Preserve the original image and mark uncertain geometry for approval.
 
 Output proposed geometry and confidence metadata; do not create final CAD directly.

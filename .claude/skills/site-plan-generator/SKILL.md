@@ -6,6 +6,9 @@ description: >
 
 # Site Plan Generator
 
+## Newest rules (28-12-2026) - these win
+Read `KNOWLEDGE/LIS_STANDING_RULES.md` first. Land boundary needs no exact length. From another company's PDF take only land, roads and buildings, never its name or QR code. Sharp map from a better source, modest size, site drawn on it as ទីតាំងស្នើសុំ.
+
 Draw boundary, main gate, sidewalk, road, and production building using approved coordinates. Represent the zinc/metal-sheet roof using the approved roof hatch/line convention. Place and number security post, motorcycle parking, car parking, garden, warehouse, waste storage, canteen, accommodation, generator, air compressor, boiler, chemical stock, infirmary, breastfeeding room, wastewater treatment plant, and toilets. Include other items only when supplied or approved. Generate a numbered schedule from the same facility data used for number tags so they cannot diverge. Never guess facility positions.
 
 ## Land boundary from a park master plan (learned 2026-12-15, KH_FACTORY_0821)

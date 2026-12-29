@@ -120,6 +120,7 @@ A task is not complete until the generated files exist, open successfully in the
 
 ## House style and latest rules (synced from the work PC, 2026-12-16)
 Where the rules below differ from the defaults above, **these win** (they are the user's later decisions).
+**Newest rules: `KNOWLEDGE/LIS_STANDING_RULES.md` (to 28-12-2026). Read it before every drawing; it wins over everything here.**
 Full detail: `KNOWLEDGE/README.md`, the skills in `.claude/skills/`, and `DATA/house_style/house_style.json` (read it before drawing).
 
 - **References:** Sein = style master; Kniteracy R04 = complete 4-sheet set; `INPUT/TEMPLATE/HK MEITAI_dwg.dwg` = boundary-wall + hatch and site template; `INPUT/BLOCKS` Name Production in Factory (base drawing) + Factory Block (`Full-set`). When "template" is mentioned, look in `INPUT/TEMPLATE` first. Use the newest PDF in `INPUT/PDF` (check mtime).
